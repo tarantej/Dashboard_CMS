@@ -129,13 +129,15 @@ public class UserSettingController
     }
 
     @GetMapping("/account-settings")
-    public String UserAccountSettings(Authentication authentication, Model model)
-    {
+    public String UserAccountSettings(
+            Authentication authentication,
+            @RequestParam(defaultValue = "account") String section,
+            Model model) {
+
         DashboardUsers user = userRepository
                 .findByUsername(authentication.getName())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        //  Get Session Username
         model.addAttribute("username", authentication.getName());
 
         // Account Information
@@ -149,9 +151,22 @@ public class UserSettingController
         model.addAttribute("city", user.getUserCity());
         model.addAttribute("country", user.getUserCountry());
 
-        //  Breadcrumbs
+        // Determine selected section
+        String sectionTitle = switch (section) {
+            case "security" -> "Security";
+            case "notifications" -> "Notifications";
+            case "danger-zone" -> "Danger Zone";
+            default -> {
+                section = "account";
+                yield "Account";
+            }
+        };
 
-        model.addAttribute("pageTitle", "Account Settings");
+        model.addAttribute("activeSection", section);
+        model.addAttribute(
+                "pageTitle",
+                "Account Settings / " + sectionTitle
+        );
 
         return "Dashboard/User/account-settings";
     }
@@ -230,7 +245,7 @@ public class UserSettingController
                 "successMessage",
                 "Your account information has been updated successfully.");
 
-        return "redirect:/account-settings";
+        return "redirect:/account-settings?section=account";
 
     }
 
@@ -253,7 +268,7 @@ public class UserSettingController
                     "errorMessage",
                     "This account does not have a local password.");
 
-            return "redirect:/account-settings";
+            return "redirect:/account-settings?section=security";
         }
 
         // Verify current password
@@ -263,7 +278,7 @@ public class UserSettingController
                     "errorMessage",
                     "Your current password is incorrect.");
 
-            return "redirect:/account-settings";
+            return "redirect:/account-settings?section=security";
         }
 
         // Validate new password length
@@ -273,7 +288,7 @@ public class UserSettingController
                     "errorMessage",
                     "Your new password must contain at least 8 characters.");
 
-            return "redirect:/account-settings";
+            return "redirect:/account-settings?section=security";
         }
 
         // Ensure new password is different
@@ -283,7 +298,7 @@ public class UserSettingController
                     "errorMessage",
                     "Your new password must be different from your current password.");
 
-            return "redirect:/account-settings";
+            return "redirect:/account-settings?section=security";
         }
 
         // Confirm new password
@@ -309,17 +324,39 @@ public class UserSettingController
     }
 
     @GetMapping("/system-settings")
-    public String UserSystemSettings(Authentication authentication, Model model)
-    {
-        //  Get Session Username
+    public String UserSystemSettings(
+            Authentication authentication,
+            @RequestParam(defaultValue = "site-settings") String section,
+            Model model) {
+
+        model.addAttribute("username", authentication.getName());
+
+        String sectionTitle = switch (section) {
+
+            case "software-information" -> "Software Information";
+            case "email" -> "Email";
+            case "localization" -> "Localization";
+
+            case "maintenance" -> "Maintenance";
+            case "database-backups" -> "Database & Backups";
+            case "system-health" -> "System Health";
+
+            case "access-control" -> "Access Control";
+            case "activity-logs" -> "Activity Logs";
+            case "account-security" -> "Account & Security";
+
+            default -> {
+                section = "site-settings";
+                yield "Site Settings";
+            }
+        };
+
+        model.addAttribute("activeSection", section);
+
         model.addAttribute(
-                "username",
-                authentication.getName()
+                "pageTitle",
+                "System Settings / " + sectionTitle
         );
-
-        //  Breadcrumbs
-
-        model.addAttribute("pageTitle", "System Settings");
 
         return "Dashboard/User/system-settings";
     }

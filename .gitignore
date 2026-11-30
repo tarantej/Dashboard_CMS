@@ -26,3 +26,12 @@ replay_pid*
 # Corrupted Git repository backup
 git-corrupt/
 .git-corrupt/
+
+# IDE
+.idea/
+
+# Playwright CLI artifacts
+.playwright-cli/
+
+# Maven build output
+target/

@@ -34,121 +34,8 @@
                     <!-- Row 1 -->
                     <div class="row mb-4">
 
-                        <!-- LEFT MENU -->
-                        <div class="col-lg-4">
-
-                            <div class="card shadow-sm border-0 h-100">
-
-                                <div class="card-body">
-
-                                    <div class="list-group list-group-flush">
-
-                                        <a href="#" onclick="showSection('account-section',this)" class="list-group-item list-group-item-action border-0 rounded settings-active mb-2">
-                                            <div class="d-flex align-items-start">
-                                                <i class="bi bi-user text-primary me-3 mt-1"></i>
-
-                                                <div>
-                                                    <div class="fw-bold" id="account-settings">
-                                                        Account
-                                                    </div>
-
-                                                    <small class="text-muted">
-                                                        Update personal information
-                                                    </small>
-                                                </div>
-                                            </div>
-                                        </a>
-
-                                        <a href="#" onclick="showSection('security-section',this)" class="list-group-item list-group-item-action border-0 mb-2">
-                                            <div class="d-flex align-items-start">
-                                                <i class="bi bi-shield-check me-3 mt-1"></i>
-
-                                                <div>
-                                                    <div class="fw-bold" id="security-settings">
-                                                        Security
-                                                    </div>
-
-                                                    <small class="text-muted">
-                                                        Change password and security settings
-                                                    </small>
-                                                </div>
-                                            </div>
-                                        </a>
-
-                                        <a href="#" onclick="showSection('notifications-section',this)" class="list-group-item list-group-item-action border-0 mb-2">
-                                            <div class="d-flex align-items-start">
-                                                <i class="bi bi-bell me-3 mt-1"></i>
-
-                                                <div>
-                                                    <div class="fw-bold" id="notifications-settings">
-                                                        Notifications
-                                                    </div>
-
-                                                    <small class="text-muted">
-                                                        Manage notification preferences
-                                                    </small>
-                                                </div>
-                                            </div>
-                                        </a>
-
-<!--                                        <a href="#" class="list-group-item list-group-item-action border-0 mb-2">-->
-<!--                                            <div class="d-flex align-items-start">-->
-<!--                                                <i class="bi bi-palette me-3 mt-1"></i>-->
-
-<!--                                                <div>-->
-<!--                                                    <div class="fw-bold">-->
-<!--                                                        Appearance-->
-<!--                                                    </div>-->
-
-<!--                                                    <small class="text-muted">-->
-<!--                                                        Customize your dashboard-->
-<!--                                                    </small>-->
-<!--                                                </div>-->
-<!--                                            </div>-->
-<!--                                        </a>-->
-
-<!--                                        <a href="#" class="list-group-item list-group-item-action border-0 mb-2">-->
-<!--                                            <div class="d-flex align-items-start">-->
-<!--                                                <i class="bi bi-credit-card me-3 mt-1"></i>-->
-
-<!--                                                <div>-->
-<!--                                                    <div class="fw-bold">-->
-<!--                                                        Billing-->
-<!--                                                    </div>-->
-
-<!--                                                    <small class="text-muted">-->
-<!--                                                        Manage your subscription-->
-<!--                                                    </small>-->
-<!--                                                </div>-->
-<!--                                            </div>-->
-<!--                                        </a>-->
-
-                                        <a href="#" onclick="showSection('danger-zone-section',this)" class="list-group-item list-group-item-action border-0 text-danger">
-                                            <div class="d-flex align-items-start">
-                                                <i class="bi bi-exclamation-triangle me-3 mt-1"></i>
-
-                                                <div>
-                                                    <div class="fw-bold" id="danger-zone-settings">
-                                                        Danger Zone
-                                                    </div>
-
-                                                    <small class="text-muted">
-                                                        Delete your account or data
-                                                    </small>
-                                                </div>
-                                            </div>
-                                        </a>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
                         <!-- ACCOUNT INFORMATION -->
-                        <div class="col-lg-8">
+                        <div class="col-lg-12">
 
                             <div class="card shadow-sm border-0">
 
@@ -379,9 +266,9 @@
                                              th:text="${passwordSuccessMessage}">
                                         </div>
 
-                                        <div th:if="${passwordErrorMessage}"
+                                        <div th:if="${errorMessage}"
                                              class="alert alert-danger"
-                                             th:text="${passwordErrorMessage}">
+                                             th:text="${errorMessage}">
                                         </div>
 
                                         <form th:action="@{/account-settings/change-password}"
@@ -484,128 +371,128 @@
                             <!--  End Security Settings Section  -->
                             </div>
 
-                            <!--  Notification Settings -->
-<!--                            <div id="notifications-section" class="settings-section d-none">-->
+                              Notification Settings
+                            <div id="notifications-section" class="settings-section d-none">
 
-<!--                                <div class="card shadow-sm border-0">-->
-<!--                                    <div class="card-body">-->
+                                <div class="card shadow-sm border-0">
+                                    <div class="card-body">
 
-<!--                                        <h4 class="fw-bold mb-4">-->
-<!--                                            Notification Preferences-->
-<!--                                        </h4>-->
+                                        <h4 class="fw-bold mb-4">
+                                            Notification Preferences
+                                        </h4>
 
-<!--                                        <p class="text-muted mb-4">-->
-<!--                                            Choose which emails you want to receive from us.-->
-<!--                                        </p>-->
+                                        <p class="text-muted mb-4">
+                                            Choose which emails you want to receive from us.
+                                        </p>
 
-<!--                                        <div class="row">-->
+                                        <div class="row">
 
-<!--                                            <div class="col-md-6">-->
+                                            <div class="col-md-6">
 
-<!--                                                <div class="d-flex justify-content-between align-items-center mb-4">-->
+                                                <div class="d-flex justify-content-between align-items-center mb-4">
 
-<!--                                                    <div>-->
+                                                    <div>
 
-<!--                                                        <div class="fw-semibold">-->
-<!--                                                            Product Updates-->
-<!--                                                        </div>-->
+                                                        <div class="fw-semibold">
+                                                            Product Updates
+                                                        </div>
 
-<!--                                                        <small class="text-muted">-->
-<!--                                                            Receive updates about new features and improvements.-->
-<!--                                                        </small>-->
+                                                        <small class="text-muted">
+                                                            Receive updates about new features and improvements.
+                                                        </small>
 
-<!--                                                    </div>-->
+                                                    </div>
 
-<!--                                                    <div class="form-check form-switch">-->
+                                                    <div class="form-check form-switch">
 
-<!--                                                        <input-->
-<!--                                                                class="form-check-input"-->
-<!--                                                                type="checkbox"-->
-<!--                                                                id="productUpdates" checked>-->
+                                                        <input
+                                                                class="form-check-input"
+                                                                type="checkbox"
+                                                                id="productUpdates" checked>
 
-<!--                                                    </div>-->
+                                                    </div>
 
-<!--                                                </div>-->
+                                                </div>
 
-<!--                                                <div class="d-flex justify-content-between align-items-center">-->
+                                                <div class="d-flex justify-content-between align-items-center">
 
-<!--                                                    <div>-->
+                                                    <div>
 
-<!--                                                        <div class="fw-semibold">-->
-<!--                                                            Weekly Summary-->
-<!--                                                        </div>-->
+                                                        <div class="fw-semibold">
+                                                            Weekly Summary
+                                                        </div>
 
-<!--                                                        <small class="text-muted">-->
-<!--                                                            Get a weekly summary of your activity.-->
-<!--                                                        </small>-->
+                                                        <small class="text-muted">
+                                                            Get a weekly summary of your activity.
+                                                        </small>
 
-<!--                                                    </div>-->
+                                                    </div>
 
-<!--                                                    <div class="form-check form-switch">-->
+                                                    <div class="form-check form-switch">
 
-<!--                                                        <input-->
-<!--                                                                class="form-check-input"-->
-<!--                                                                type="checkbox"-->
-<!--                                                                id="weeklySummary" checked>-->
+                                                        <input
+                                                                class="form-check-input"
+                                                                type="checkbox"
+                                                                id="weeklySummary" checked>
 
-<!--                                                    </div>-->
+                                                    </div>
 
-<!--                                                </div>-->
+                                                </div>
 
-<!--                                            </div>-->
+                                            </div>
 
-<!--                                            <div class="col-md-6">-->
-<!--                                                <div class="d-flex justify-content-between align-items-center mb-4">-->
-<!--                                                    <div>-->
-<!--                                                        <div class="fw-semibold">-->
-<!--                                                            Marketing Emails-->
-<!--                                                        </div>-->
-<!--                                                        <small class="text-muted">-->
-<!--                                                            Receive emails about new products and offers.-->
-<!--                                                        </small>-->
-<!--                                                    </div>-->
-<!--                                                    <div class="form-check form-switch">-->
-<!--                                                        <input-->
-<!--                                                                class="form-check-input"-->
-<!--                                                                type="checkbox"-->
-<!--                                                                id="marketingEmails" checked>-->
-<!--                                                    </div>-->
-<!--                                                </div>-->
+                                            <div class="col-md-6">
+                                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                                    <div>
+                                                        <div class="fw-semibold">
+                                                            Marketing Emails
+                                                        </div>
+                                                        <small class="text-muted">
+                                                            Receive emails about new products and offers.
+                                                        </small>
+                                                    </div>
+                                                    <div class="form-check form-switch">
+                                                        <input
+                                                                class="form-check-input"
+                                                                type="checkbox"
+                                                                id="marketingEmails" checked>
+                                                    </div>
+                                                </div>
 
-<!--                                                <div class="d-flex justify-content-between align-items-center">-->
+                                                <div class="d-flex justify-content-between align-items-center">
 
-<!--                                                    <div>-->
+                                                    <div>
 
-<!--                                                        <div class="fw-semibold">-->
-<!--                                                            Security Alerts-->
-<!--                                                        </div>-->
+                                                        <div class="fw-semibold">
+                                                            Security Alerts
+                                                        </div>
 
-<!--                                                        <small class="text-muted">-->
-<!--                                                            Important security updates about your account.-->
-<!--                                                        </small>-->
+                                                        <small class="text-muted">
+                                                            Important security updates about your account.
+                                                        </small>
 
-<!--                                                    </div>-->
+                                                    </div>
 
-<!--                                                    <div class="form-check form-switch">-->
+                                                    <div class="form-check form-switch">
 
-<!--                                                        <input-->
-<!--                                                                class="form-check-input"-->
-<!--                                                                type="checkbox"-->
-<!--                                                                id="securityAlerts" checked>-->
+                                                        <input
+                                                                class="form-check-input"
+                                                                type="checkbox"
+                                                                id="securityAlerts" checked>
 
-<!--                                                    </div>-->
+                                                    </div>
 
-<!--                                                </div>-->
+                                                </div>
 
-<!--                                            </div>-->
+                                            </div>
 
-<!--                                        </div>-->
+                                        </div>
 
-<!--                                    </div>-->
-<!--                                </div>-->
+                                    </div>
+                                </div>
 
-<!--                                &lt;!&ndash; End Notification Settings Section &ndash;&gt;-->
-<!--                            </div>-->
+                                <!-- End Notification Settings Section -->
+                            </div>
 
                             <!-- Danger Zone Settings  -->
 
@@ -679,23 +566,42 @@
 <!-- Account Settings Section Toggle -->
 
     <script>
+
         function showSection(sectionId, menuItem) {
 
-            document.querySelectorAll('.settings-section')
-                .forEach(section => {
-                    section.classList.add('d-none');
-                });
+            document.querySelectorAll(".settings-section")
+                .forEach(section => section.classList.add("d-none"));
 
-            document.querySelectorAll('.list-group-item')
-                .forEach(item => {
-                    item.classList.remove('settings-active');
-                });
+            const target = document.getElementById(sectionId);
 
-            document.getElementById(sectionId)
-                .classList.remove('d-none');
+            if (target) {
+                target.classList.remove("d-none");
+            }
 
-            menuItem.classList.add('settings-active');
+            if (menuItem) {
+                menuItem.classList.add("settings-active");
+            }
         }
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const sectionMap = {
+                "account": "account-section",
+                "security": "security-section",
+                "notifications": "notifications-section",
+                "danger-zone": "danger-zone-section"
+            };
+
+            const params = new URLSearchParams(window.location.search);
+            const requestedTab = params.get("section") || "account";
+
+            const selectedSection =
+                sectionMap[requestedTab] || "account-section";
+
+            showSection(selectedSection, null);
+
+        });
+
     </script>
 
 <!--  Generate New random password  -->

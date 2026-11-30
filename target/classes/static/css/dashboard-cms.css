@@ -806,6 +806,22 @@ pre code {
     font-weight: 600;
 }
 
+
+/* Settings submenu heading spacing */
+
+#accordionSidebar .collapse .sidebar-heading {
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+    margin-bottom: .35rem;
+}
+
+/* First item below each submenu heading */
+
+#accordionSidebar .collapse .sidebar-heading + .collapse-item {
+    margin-top: .35rem;
+}
+
+
 /* ---------- Project Detail ---------- */
 
 .project-short-description {
@@ -1519,6 +1535,143 @@ table {
 
 .table-responsive > .table-bordered {
     border: 0;
+}
+
+/* =========================================
+   RBAC ROLE ACCESS
+========================================= */
+
+.rbac-module-nav {
+    padding: .5rem;
+}
+
+.rbac-module-nav button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .7rem .65rem;
+    margin-bottom: .2rem;
+    border: 0;
+    border-radius: .4rem;
+    background: transparent;
+    color: #343a40;
+    font-size: .82rem;
+    font-weight: 600;
+    text-align: left;
+    transition: background .2s ease, color .2s ease;
+}
+
+.rbac-module-nav button:hover {
+    background: #f8f9fc;
+}
+
+.rbac-module-nav button.active {
+    background: rgba(255, 102, 0, .10);
+    color: #e85d04;
+}
+
+.rbac-module-nav button i {
+    font-size: 1rem;
+    width: 1.2rem;
+    text-align: center;
+}
+
+.rbac-table {
+    min-width: 570px;
+}
+
+.rbac-table thead th {
+    background: #f1f3f8;
+    color: #5a5c69;
+    font-size: .75rem;
+    white-space: nowrap;
+    padding: .7rem .5rem;
+}
+
+.rbac-table tbody td {
+    padding: .65rem .5rem;
+    border-bottom: 1px solid #e3e6f0;
+}
+
+.rbac-table tbody td:first-child {
+    min-width: 150px;
+}
+
+.rbac-table tbody td:first-child strong {
+    display: block;
+    font-size: .84rem;
+}
+
+.rbac-table tbody td:first-child small {
+    color: #858796;
+    font-size: .72rem;
+}
+
+/* Orange RBAC switches */
+
+.rbac-switch {
+    width: 2.4rem !important;
+    height: 1.25rem !important;
+    cursor: pointer;
+    border-color: #ced4da !important;
+    background-color: #e9ecef !important;
+    box-shadow: none !important;
+}
+
+.rbac-switch:checked {
+    background-color: #ff6600 !important;
+    border-color: #ff6600 !important;
+}
+
+.rbac-switch:focus {
+    box-shadow: 0 0 0 .15rem rgba(255, 102, 0, .18) !important;
+}
+
+.rbac-switch:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.rbac-table .text-muted {
+    font-size: .85rem;
+}
+
+#permissionPreview li {
+    padding: .4rem 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+#permissionPreview li:last-child {
+    border-bottom: 0;
+}
+
+#permissionPreview .preview-icon {
+    color: #198754;
+    margin-right: .4rem;
+}
+
+@media (max-width: 1199.98px) {
+    .rbac-module-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .25rem;
+    }
+
+    .rbac-module-nav button {
+        width: auto;
+        flex: 1 1 130px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .rbac-table {
+        min-width: 550px;
+    }
+
+    .access-summary {
+        margin-top: .5rem;
+    }
 }
 
 /* ---------- Forms ---------- */

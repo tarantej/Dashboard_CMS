@@ -36,159 +36,8 @@
 
                 <div class="row mb-4">
 
-                    <!-- SETTINGS NAVIGATION -->
-                    <div class="col-lg-4 mb-4">
-                        <div class="card shadow-sm border-0 h-100">
-                            <div class="card-body p-3">
-
-                                <div class="settings-group-title">GENERAL SETTINGS</div>
-
-                                <div class="list-group list-group-flush settings-menu">
-
-                                    <a href="#"
-                                       onclick="showSection('general-section',this);return false"
-                                       class="list-group-item list-group-item-action border-0 rounded settings-active">
-                                        <i class="bi bi-globe me-3"></i>
-                                        <span>
-                                                <strong>Site Settings</strong>
-                                                <small class="d-block text-muted">
-                                                    Site identity, metadata and SEO options.
-                                                </small>
-                                            </span>
-                                    </a>
-
-                                    <a href="#"
-                                       onclick="showSection('software-section',this);return false"
-                                       class="list-group-item list-group-item-action border-0 rounded">
-                                        <i class="bi bi-info-circle me-3"></i>
-                                        <span>
-                                                <strong>Software Information</strong>
-                                                <small class="d-block text-muted">
-                                                    CMS, framework and environment details.
-                                                </small>
-                                            </span>
-                                    </a>
-
-                                    <a href="#"
-                                       onclick="showSection('email-section',this);return false"
-                                       class="list-group-item list-group-item-action border-0 rounded">
-                                        <i class="bi bi-envelope me-3"></i>
-                                        <span>
-                                                <strong>Email</strong>
-                                                <small class="d-block text-muted">
-                                                    SMTP and sender configuration.
-                                                </small>
-                                            </span>
-                                    </a>
-
-                                    <a href="#"
-                                       onclick="showSection('localization-section',this);return false"
-                                       class="list-group-item list-group-item-action border-0 rounded">
-                                        <i class="bi bi-translate me-3"></i>
-                                        <span>
-                                                <strong>Localization</strong>
-                                                <small class="d-block text-muted">
-                                                    Language, timezone and regional formats.
-                                                </small>
-                                            </span>
-                                    </a>
-
-                                </div>
-
-                                <hr>
-
-                                <div class="settings-group-title">SYSTEM MANAGEMENT</div>
-
-                                <div class="list-group list-group-flush settings-menu">
-
-                                    <a href="#"
-                                       onclick="showSection('maintenance-section',this);return false"
-                                       class="list-group-item list-group-item-action border-0 rounded">
-                                        <i class="bi bi-tools me-3"></i>
-                                        <span>
-                                                <strong>Maintenance</strong>
-                                                <small class="d-block text-muted">
-                                                    Maintenance mode and system operations.
-                                                </small>
-                                            </span>
-                                    </a>
-
-                                    <a href="#"
-                                       onclick="showSection('database-section',this);return false"
-                                       class="list-group-item list-group-item-action border-0 rounded">
-                                        <i class="bi bi-database me-3"></i>
-                                        <span>
-                                                <strong>Database &amp; Backups</strong>
-                                                <small class="d-block text-muted">
-                                                    Database information, backup and recovery.
-                                                </small>
-                                            </span>
-                                    </a>
-
-                                    <a href="#"
-                                       onclick="showSection('health-section',this);return false"
-                                       class="list-group-item list-group-item-action border-0 rounded">
-                                        <i class="bi bi-heart-pulse me-3"></i>
-                                        <span>
-                                                <strong>System Health</strong>
-                                                <small class="d-block text-muted">
-                                                    Application status and key indicators.
-                                                </small>
-                                            </span>
-                                    </a>
-
-                                </div>
-
-                                <hr>
-
-                                <div class="settings-group-title">ADMINISTRATION</div>
-
-                                <div class="list-group list-group-flush settings-menu">
-
-                                    <a href="#"
-                                       onclick="showSection('access-section',this);return false"
-                                       class="list-group-item list-group-item-action border-0 rounded">
-                                        <i class="bi bi-shield-lock me-3"></i>
-                                        <span>
-                                                <strong>Access Control</strong>
-                                                <small class="d-block text-muted">
-                                                    Manage role and individual page access.
-                                                </small>
-                                            </span>
-                                    </a>
-
-                                    <a href="#"
-                                       onclick="showSection('activity-section',this);return false"
-                                       class="list-group-item list-group-item-action border-0 rounded">
-                                        <i class="bi bi-clipboard-data me-3"></i>
-                                        <span>
-                                                <strong>Activity Logs</strong>
-                                                <small class="d-block text-muted">
-                                                    Audit trail of logins, changes and events.
-                                                </small>
-                                            </span>
-                                    </a>
-
-                                    <a href="#"
-                                       onclick="showSection('security-section',this);return false"
-                                       class="list-group-item list-group-item-action border-0 rounded">
-                                        <i class="bi bi-lock me-3"></i>
-                                        <span>
-                                                <strong>Account &amp; Security</strong>
-                                                <small class="d-block text-muted">
-                                                    Password policies and session security.
-                                                </small>
-                                            </span>
-                                    </a>
-
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
                     <!-- SETTINGS CONTENT -->
-                    <div class="col-lg-8">
+                    <div class="col-lg-12">
 
                         <!-- SITE SETTINGS -->
                         <div id="general-section" class="settings-section">
@@ -614,9 +463,13 @@
                                 <div class="card-body p-4">
 
                                     <h4 class="fw-bold mb-2">Access Control</h4>
-                                    <p class="text-muted mb-4">
-                                        Manage which dashboard pages can be accessed by roles and individual users.
+                                    <p class="text-muted mb-2">
+                                        Preview role defaults, individual overrides and project assignments before the access-control module is connected.
                                     </p>
+                                    <div class="alert alert-light border small mb-4">
+                                        <i class="bi bi-info-circle me-2 text-primary-orange"></i>
+                                        <strong>Preview only.</strong> The examples below are not saved and do not change access to the CMS.
+                                    </div>
 
                                     <ul class="nav nav-tabs mb-4">
                                         <li class="nav-item">
@@ -632,104 +485,266 @@
                                                 User Access
                                             </button>
                                         </li>
+                                        <li class="nav-item">
+                                            <button class="nav-link" type="button"
+                                                    onclick="showAccessTab('project-access',this)">
+                                                Project Access
+                                            </button>
+                                        </li>
+                                        <li class="nav-item">
+                                            <button class="nav-link" type="button"
+                                                    onclick="showAccessTab('permission-catalogue',this)">
+                                                Permission Catalogue
+                                            </button>
+                                        </li>
                                     </ul>
 
                                     <!-- ROLE ACCESS TAB -->
                                     <div id="role-access" class="access-tab">
 
-                                        <div class="mb-3">
-                                            <label class="form-label fw-semibold">Select Role</label>
-                                            <select class="form-select">
-                                                <option>Administrator</option>
-                                                <option>Employee</option>
-                                                <option>Project Manager</option>
-                                                <option>Developer</option>
-                                                <option>Content Manager</option>
-                                                <option>Content Editor</option>
-                                            </select>
+                                        <div class="row g-3">
+
+                                            <!-- MAIN PERMISSION CONFIGURATION -->
+                                            <div class="col-xl-9">
+
+                                                <!-- ROLE SELECTOR -->
+                                                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+
+                                                    <div style="min-width:260px;max-width:350px;">
+                                                        <label for="roleSelect" class="form-label fw-semibold">
+                                                            Select Organisational Role
+                                                        </label>
+
+                                                        <select id="roleSelect" class="form-select">
+                                                            <option value="SUPER_ADMIN">SUPER_ADMIN</option>
+                                                            <option value="ADMINISTRATOR">ADMINISTRATOR</option>
+                                                            <option value="PROJECT_MANAGER" selected>PROJECT_MANAGER</option>
+                                                            <option value="PROJECT_LEAD">PROJECT_LEAD</option>
+                                                            <option value="DEVELOPER">DEVELOPER</option>
+                                                            <option value="SOFTWARE_TESTER">SOFTWARE_TESTER</option>
+                                                            <option value="CONTENT_EDITOR">CONTENT_EDITOR</option>
+                                                            <option value="CONTENT_MANAGER">CONTENT_MANAGER</option>
+                                                            <option value="DEVOPS_ENGINEER">DEVOPS_ENGINEER</option>
+                                                            <option value="EMPLOYEE">EMPLOYEE</option>
+                                                            <option value="INTERN">INTERN</option>
+                                                            <option value="DEVELOPER_LEAD">DEVELOPER_LEAD</option>
+                                                            <option value="SENIOR_DEVELOPER">SENIOR_DEVELOPER</option>
+                                                            <option value="SOFTWARE_ARCHITECT">SOFTWARE_ARCHITECT</option>
+                                                            <option value="QA_LEAD">QA_LEAD</option>
+                                                            <option value="AUTOMATION_TESTER">AUTOMATION_TESTER</option>
+                                                            <option value="DEVOPS_LEAD">DEVOPS_LEAD</option>
+                                                            <option value="CLOUD_ENGINEER">CLOUD_ENGINEER</option>
+                                                            <option value="SYSTEM_ADMINISTRATOR">SYSTEM_ADMINISTRATOR</option>
+                                                            <option value="DATABASE_ADMINISTRATOR">DATABASE_ADMINISTRATOR</option>
+                                                            <option value="CYBERSECURITY_ENGINEER">CYBERSECURITY_ENGINEER</option>
+                                                            <option value="SECURITY_ANALYST">SECURITY_ANALYST</option>
+                                                            <option value="BUSINESS_ANALYST">BUSINESS_ANALYST</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <span class="badge rounded-pill bg-light text-dark border p-2">
+                    <i class="bi bi-people me-1"></i>
+                    Organisational Role
+                </span>
+
+                                                </div>
+
+                                                <p class="small text-muted mb-3">
+                                                    Configure default permissions for this role. These permissions
+                                                    apply to all users assigned to the selected organisational role.
+                                                </p>
+
+                                                <!-- PERMISSION WORKSPACE -->
+                                                <div class="row g-0 border rounded overflow-hidden">
+
+                                                    <!-- MODULE NAVIGATION -->
+                                                    <div class="col-md-3 border-end bg-white">
+
+                                                        <div class="p-3 border-bottom">
+                                                            <strong class="small">Modules</strong>
+                                                        </div>
+
+                                                        <div id="moduleNavigation" class="rbac-module-nav">
+
+                                                            <!-- Generated from permission data -->
+
+                                                        </div>
+
+                                                    </div>
+
+                                                    <!-- PERMISSION MATRIX -->
+                                                    <div class="col-md-9">
+
+                                                        <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+
+                                                            <div>
+                                                                <h6 class="fw-bold mb-1">
+                                                                    <i class="bi bi-layers me-2 text-primary-orange"></i>
+                                                                    All Modules
+                                                                </h6>
+
+                                                                <small class="text-muted">
+                                                                    Configure module-level permissions
+                                                                </small>
+                                                            </div>
+
+                                                            <div class="d-flex align-items-center gap-2">
+
+                                                                <label for="allModules" class="small fw-semibold mb-0">
+                                                                    Enable All
+                                                                </label>
+
+                                                                <div class="form-check form-switch mb-0">
+                                                                    <input class="form-check-input rbac-switch"
+                                                                           type="checkbox"
+                                                                           role="switch"
+                                                                           id="allModules">
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                        <div class="table-responsive">
+
+                                                            <table class="table table-sm align-middle mb-0 rbac-table">
+
+                                                                <thead>
+                                                                <tr>
+                                                                    <th>Module / Permission</th>
+                                                                    <th class="text-center">View</th>
+                                                                    <th class="text-center">Create</th>
+                                                                    <th class="text-center">Edit</th>
+                                                                    <th class="text-center">Delete</th>
+                                                                </tr>
+                                                                </thead>
+
+                                                                <tbody id="permissionMatrix">
+
+                                                                <!-- Generated from permission data -->
+
+                                                                </tbody>
+
+                                                            </table>
+
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
+
+                                                <!-- ROLE INFORMATION -->
+                                                <div class="alert alert-light border small mt-3 mb-0">
+                                                    <i class="bi bi-info-circle text-primary-orange me-2"></i>
+                                                    Role permissions define default access. Individual users can
+                                                    receive additional ALLOW or DENY overrides through the User Access tab.
+                                                </div>
+
+                                            </div>
+
+                                            <!-- ROLE SUMMARY -->
+                                            <div class="col-xl-3">
+
+                                                <div class="access-summary h-100">
+
+                                                    <h6 class="fw-bold mb-4">
+                                                        <i class="bi bi-people me-2 text-primary-orange"></i>
+                                                        Role Summary
+                                                    </h6>
+
+                                                    <div class="d-flex justify-content-between mb-3">
+                                                        <span class="text-muted small">Role</span>
+                                                        <strong class="small text-end" id="summaryRole">
+                                                            PROJECT_MANAGER
+                                                        </strong>
+                                                    </div>
+
+                                                    <div class="d-flex justify-content-between mb-3">
+                                                        <span class="text-muted small">Type</span>
+                                                        <span class="badge rounded-pill bg-light text-primary-orange border">
+                        <i class="bi bi-people me-1"></i>
+                        Organisational
+                    </span>
+                                                    </div>
+
+                                                    <div class="d-flex justify-content-between mb-3">
+                                                        <span class="text-muted small">Assigned Users</span>
+                                                        <strong id="assignedUsers">8</strong>
+                                                    </div>
+
+                                                    <div class="d-flex justify-content-between mb-3">
+                                                        <span class="text-muted small">Enabled Actions</span>
+                                                        <strong id="enabledActions">0 / 0</strong>
+                                                    </div>
+
+                                                    <hr>
+
+                                                    <h6 class="fw-bold small mb-2">
+                                                        <i class="bi bi-eye text-primary-orange me-2"></i>
+                                                        Permission Preview
+                                                    </h6>
+
+                                                    <p class="small text-muted mb-2">
+                                                        Effective permissions for this role.
+                                                    </p>
+
+                                                    <ul id="permissionPreview"
+                                                        class="list-unstyled small mb-0">
+
+                                                        <!-- Generated dynamically -->
+
+                                                    </ul>
+
+                                                </div>
+
+                                            </div>
+
                                         </div>
 
-                                        <div class="border rounded">
-
-                                            <div class="p-3 border-bottom d-flex justify-content-between">
-                                                <strong>Dashboard</strong>
-                                                <div class="form-check form-switch">
-                                                    <input class="form-check-input" type="checkbox" checked>
-                                                </div>
-                                            </div>
-
-                                            <div class="p-3 border-bottom d-flex justify-content-between">
-                                                <strong>User Management</strong>
-                                                <div class="form-check form-switch">
-                                                    <input class="form-check-input" type="checkbox">
-                                                </div>
-                                            </div>
-
-                                            <div class="p-3 border-bottom d-flex justify-content-between">
-                                                <strong>Project Gallery</strong>
-                                                <div class="form-check form-switch">
-                                                    <input class="form-check-input" type="checkbox" checked>
-                                                </div>
-                                            </div>
-
-                                            <div class="p-3 border-bottom d-flex justify-content-between">
-                                                <strong>Media Library</strong>
-                                                <div class="form-check form-switch">
-                                                    <input class="form-check-input" type="checkbox" checked>
-                                                </div>
-                                            </div>
-
-                                            <div class="p-3 border-bottom d-flex justify-content-between">
-                                                <strong>Activity Logs</strong>
-                                                <div class="form-check form-switch">
-                                                    <input class="form-check-input" type="checkbox">
-                                                </div>
-                                            </div>
-
-                                            <div class="p-3 d-flex justify-content-between">
-                                                <strong>System Settings</strong>
-                                                <div class="form-check form-switch">
-                                                    <input class="form-check-input" type="checkbox">
-                                                </div>
-                                            </div>
-
-                                        </div>
                                     </div>
 
                                     <!-- USER ACCESS TAB -->
                                     <div id="user-access" class="access-tab d-none">
 
-                                        <div class="mb-3">
-                                            <label class="form-label fw-semibold">Select User</label>
-                                            <select class="form-select">
-                                                <option>Select a user...</option>
-                                            </select>
+                                        <div class="row g-3">
+                                            <div class="col-md-5"><label class="form-label fw-semibold" for="userSelect">User (sample)</label><select id="userSelect" class="form-select"><option>Priya Sharma — Content Editor</option><option>Arjun Mehta — Project Manager</option><option>Meera Nair — Developer</option></select></div>
+                                            <div class="col-md-7"><div class="alert alert-info small mb-0"><i class="bi bi-person-gear me-2"></i>Overrides supplement or restrict the selected user’s role defaults. No users are loaded yet.</div></div>
+                                        </div>
+                                        <div class="table-responsive border rounded mt-3 access-matrix">
+                                            <table class="table table-sm align-middle mb-0"><thead><tr><th>Permission</th><th>Role default</th><th>Override</th><th>Effective preview</th></tr></thead><tbody>
+                                            <tr><td>Project Gallery · Publish</td><td><span class="badge text-bg-light border">Not granted</span></td><td><select class="form-select form-select-sm"><option>Allow</option><option>Inherit</option><option>Deny</option></select></td><td><span class="badge text-bg-success">Allowed</span></td></tr>
+                                            <tr><td>Media Library · Delete</td><td><span class="badge text-bg-success">Granted</span></td><td><select class="form-select form-select-sm"><option>Deny</option><option>Inherit</option><option>Allow</option></select></td><td><span class="badge text-bg-danger">Denied</span></td></tr>
+                                            <tr><td>Activity Logs · View</td><td><span class="badge text-bg-light border">Not granted</span></td><td><select class="form-select form-select-sm"><option>Inherit</option><option>Allow</option><option>Deny</option></select></td><td><span class="badge text-bg-secondary">Not granted</span></td></tr>
+                                            </tbody></table>
                                         </div>
 
-                                        <div class="alert alert-info small">
-                                            Individual permissions override the selected user's role defaults.
-                                            User records will be loaded from the database when connected.
-                                        </div>
+                                    </div>
 
-                                        <div class="border rounded p-3 text-muted">
-                                            Select a user to configure individual page access.
-                                        </div>
+                                    <!-- PROJECT ACCESS TAB -->
+                                    <div id="project-access" class="access-tab d-none">
+                                        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3"><div><label class="form-label fw-semibold mb-1" for="projectSelect">Project (sample)</label><select id="projectSelect" class="form-select"><option>Website Redesign 2026</option><option>Mobile App Launch</option><option>Brand Refresh</option></select></div><button class="btn btn-outline-secondary btn-sm" type="button" disabled><i class="bi bi-person-plus me-1"></i>Add member</button></div>
+                                        <div class="table-responsive border rounded"><table class="table table-hover align-middle mb-0"><thead><tr><th>Member</th><th>Project responsibility</th><th>Project access</th></tr></thead><tbody><tr><td><strong>Arjun Mehta</strong><small class="d-block text-muted">Project Manager</small></td><td><span class="badge text-bg-primary">Project Manager</span></td><td>Manage project, contributors and status</td></tr><tr><td><strong>Priya Sharma</strong><small class="d-block text-muted">Content Editor</small></td><td><span class="badge text-bg-warning">Project Lead</span></td><td>Edit project content and media</td></tr><tr><td><strong>Meera Nair</strong><small class="d-block text-muted">Developer</small></td><td><span class="badge text-bg-light border">Member</span></td><td>View project details and uploads</td></tr></tbody></table></div>
+                                        <p class="small text-muted mt-3 mb-0">Project membership is separate from global role permissions. Assignments shown here are illustrative.</p>
+                                    </div>
 
+                                    <!-- PERMISSION CATALOGUE TAB -->
+                                    <div id="permission-catalogue" class="access-tab d-none">
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h6 class="fw-bold mb-1">Available permission definitions</h6><p class="text-muted small mb-0">A read-only preview of the actions that future access rules can reference.</p></div><span class="badge text-bg-light border text-dark">17 sample permissions</span></div>
+                                        <div class="table-responsive border rounded"><table class="table table-sm align-middle mb-0"><thead><tr><th>Module</th><th>Action</th><th>Permission key</th><th>Purpose</th></tr></thead><tbody><tr><td>Dashboard</td><td>View</td><td><code>dashboard.view</code></td><td>Open dashboard reports</td></tr><tr><td>User Management</td><td>Manage</td><td><code>users.create / users.edit / users.delete</code></td><td>Maintain user accounts</td></tr><tr><td>Project Gallery</td><td>Manage</td><td><code>projects.view / projects.create / projects.edit / projects.delete</code></td><td>Maintain projects and case studies</td></tr><tr><td>Media Library</td><td>Manage</td><td><code>media.view / media.create / media.edit / media.delete</code></td><td>Maintain media assets</td></tr><tr><td>System Settings</td><td>Edit</td><td><code>settings.view / settings.edit</code></td><td>Configure the CMS</td></tr></tbody></table></div>
                                     </div>
 
                                     <div class="alert alert-warning small mt-3 mb-0">
                                         <i class="bi bi-shield-exclamation me-2"></i>
-                                        Super Admin access is unrestricted. These controls are a UI preview;
-                                        backend authorization must enforce every permission.
+                                        Super Admin access is unrestricted. This is a presentational prototype; future backend authorization must enforce every permission.
                                     </div>
 
                                     <div class="text-end mt-3">
-                                        <button type="button" class="btn btn-outline-secondary me-2">
+                                        <button type="button" class="btn btn-outline-secondary me-2" onclick="resetAccessPreview()">
                                             Reset
                                         </button>
 
-                                        <button type="button" class="btn btn-primary-orange" disabled>
-                                            <i class="bi bi-save me-2"></i>Save Permissions
+                                        <button type="button" class="btn btn-primary-orange" disabled title="Persistence will be added in a later phase">
+                                            <i class="bi bi-save me-2"></i>Save Preview (not connected)
                                         </button>
                                     </div>
 
@@ -945,6 +960,56 @@
     .settings-section .card {
         border-radius: .65rem;
     }
+
+    #access-section .nav-tabs {
+        gap: .25rem;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+    }
+
+    #access-section .nav-link {
+        white-space: nowrap;
+        color: #5a5c69;
+    }
+
+    #access-section .nav-link.active {
+        color: #e85d04;
+        border-top-color: #ff6600;
+        border-left-color: #dee2e6;
+        border-right-color: #dee2e6;
+    }
+
+    .access-matrix thead th {
+        background: #f8f9fc;
+        color: #5a5c69;
+        font-size: .76rem;
+        text-transform: uppercase;
+        letter-spacing: .03em;
+        white-space: nowrap;
+    }
+
+    .access-matrix th:not(:first-child), .access-matrix td:not(:first-child) {
+        text-align: center;
+        min-width: 4.5rem;
+    }
+
+    .access-matrix td:first-child small {
+        display: block;
+        color: #858796;
+        font-size: .78rem;
+    }
+
+    .access-summary {
+        border: 1px solid #e3e6f0;
+        border-radius: .5rem;
+        background: #f8f9fc;
+        padding: 1rem;
+    }
+
+    @media (max-width: 575.98px) {
+        #access-section .card-body { padding: 1rem !important; }
+        .access-matrix { font-size: .82rem; }
+    }
 </style>
 
 <!-- SECTION NAVIGATION -->
@@ -986,6 +1051,527 @@
             button.classList.add('active');
         }
     }
+
+    function resetAccessPreview() {
+
+        resetRolePermissions();
+
+        const accessSection = document.getElementById("access-section");
+
+        accessSection.querySelectorAll(
+            "#user-access select, #project-access select"
+        ).forEach(select => {
+            select.selectedIndex = 0;
+        });
+
+        showAccessTab(
+            "role-access",
+            accessSection.querySelector(".nav-link")
+        );
+
+    }
+
+
+    /* =========================================
+   RBAC ROLE ACCESS DATA
+========================================= */
+
+    const rbacModules = [
+        {
+            id: "dashboard",
+            name: "Dashboard",
+            description: "Access the main dashboard and analytics.",
+            icon: "bi-house",
+            actions: ["view"]
+        },
+        {
+            id: "users",
+            name: "User Management",
+            description: "Manage users, roles and access.",
+            icon: "bi-people",
+            actions: ["view", "create", "edit", "delete"]
+        },
+        {
+            id: "projects",
+            name: "Projects",
+            description: "Create, edit and manage projects.",
+            icon: "bi-folder",
+            actions: ["view", "create", "edit", "delete"]
+        },
+        {
+            id: "pages",
+            name: "Pages",
+            description: "Manage CMS pages and content.",
+            icon: "bi-file-earmark-text",
+            actions: ["view", "create", "edit", "delete"]
+        },
+        {
+            id: "media",
+            name: "Media Library",
+            description: "Upload and manage media files.",
+            icon: "bi-image",
+            actions: ["view", "create", "edit", "delete"]
+        },
+        {
+            id: "technologies",
+            name: "Technologies",
+            description: "Manage technology tags and stack.",
+            icon: "bi-code-slash",
+            actions: ["view", "create", "edit", "delete"]
+        },
+        {
+            id: "activity",
+            name: "Activity Logs",
+            description: "View system and user activity logs.",
+            icon: "bi-list-ul",
+            actions: ["view"]
+        },
+        {
+            id: "settings",
+            name: "System Settings",
+            description: "Configure application and CMS settings.",
+            icon: "bi-gear",
+            actions: ["view", "edit"]
+        }
+    ];
+
+    const rbacActionLabels = {
+        view: "View",
+        create: "Create",
+        edit: "Edit",
+        delete: "Delete"
+    };
+
+    /*
+     * Sample organisational role defaults.
+     * These are mock values, not persisted permissions.
+     */
+
+    const rbacRoleProfiles = {
+
+        SUPER_ADMIN: {
+            users: 1,
+            permissions: "all"
+        },
+
+        ADMINISTRATOR: {
+            users: 4,
+            permissions: "all"
+        },
+
+        PROJECT_MANAGER: {
+            users: 8,
+            permissions: {
+                dashboard: ["view"],
+                users: ["view"],
+                projects: ["view", "create", "edit"],
+                pages: ["view", "create", "edit"],
+                media: ["view", "create", "edit"],
+                technologies: ["view", "create"],
+                activity: ["view"],
+                settings: ["view"]
+            }
+        },
+
+        PROJECT_LEAD: {
+            users: 3,
+            permissions: "all"
+        },
+
+        EMPLOYEE: {
+            users: 12,
+            permissions: {
+                dashboard: ["view"],
+                projects: ["view"],
+                pages: ["view"],
+                media: ["view"],
+                technologies: ["view"],
+                activity: [],
+                settings: []
+            }
+        },
+
+        INTERN: {
+            users: 2,
+            permissions: {
+                dashboard: ["view"],
+                projects: ["view"],
+                pages: ["view"],
+                media: ["view"],
+                technologies: ["view"]
+            }
+        }
+    };
+
+    let rbacCurrentPermissions = {};
+    let rbacOriginalPermissions = {};
+    let rbacCurrentRole = "PROJECT_MANAGER";
+    let rbacActiveModule = "all";
+
+
+    /* =========================================
+       INITIALISE ROLE PERMISSIONS
+    ========================================= */
+
+    function initialiseRolePermissions(role) {
+
+        const profile = rbacRoleProfiles[role] || {
+            users: 0,
+            permissions: {}
+        };
+
+        rbacCurrentRole = role;
+
+        rbacCurrentPermissions = {};
+
+        rbacModules.forEach(module => {
+
+            rbacCurrentPermissions[module.id] = {};
+
+            module.actions.forEach(action => {
+
+                let enabled = false;
+
+                if (profile.permissions === "all") {
+                    enabled = true;
+                } else {
+                    enabled = profile.permissions?.[module.id]?.includes(action) || false;
+                }
+
+                rbacCurrentPermissions[module.id][action] = enabled;
+
+            });
+
+        });
+
+        rbacOriginalPermissions = JSON.parse(
+            JSON.stringify(rbacCurrentPermissions)
+        );
+
+        document.getElementById("assignedUsers").textContent = profile.users;
+
+        document.getElementById("summaryRole").textContent = role;
+
+        rbacActiveModule = "all";
+
+        renderModuleNavigation();
+        renderPermissionMatrix();
+        updatePermissionSummary();
+    }
+
+
+    /* =========================================
+       MODULE NAVIGATION
+    ========================================= */
+
+    function renderModuleNavigation() {
+
+        const navigation = document.getElementById("moduleNavigation");
+
+        navigation.innerHTML = `
+        <button type="button"
+                class="${rbacActiveModule === "all" ? "active" : ""}"
+                onclick="filterRbacModule('all')">
+            <i class="bi bi-layers"></i>
+            All Modules
+        </button>
+    `;
+
+        rbacModules.forEach(module => {
+
+            navigation.innerHTML += `
+            <button type="button"
+                    class="${rbacActiveModule === module.id ? "active" : ""}"
+                    onclick="filterRbacModule('${module.id}')">
+
+                <i class="bi ${module.icon}"></i>
+                ${module.name}
+
+            </button>
+        `;
+
+        });
+    }
+
+
+    function filterRbacModule(moduleId) {
+
+        rbacActiveModule = moduleId;
+
+        renderModuleNavigation();
+        renderPermissionMatrix();
+
+    }
+
+
+    /* =========================================
+       PERMISSION MATRIX
+    ========================================= */
+
+    function renderPermissionMatrix() {
+
+        const tbody = document.getElementById("permissionMatrix");
+
+        tbody.innerHTML = "";
+
+        const visibleModules = rbacActiveModule === "all"
+            ? rbacModules
+            : rbacModules.filter(module => module.id === rbacActiveModule);
+
+        visibleModules.forEach(module => {
+
+            let row = `
+            <tr>
+                <td>
+                    <strong>${module.name}</strong>
+                    <small>${module.description}</small>
+                </td>
+        `;
+
+            ["view", "create", "edit", "delete"].forEach(action => {
+
+                if (!module.actions.includes(action)) {
+
+                    row += `
+                    <td class="text-center">
+                        <span class="text-muted">—</span>
+                    </td>
+                `;
+
+                } else {
+
+                    const checked = rbacCurrentPermissions[module.id][action]
+                        ? "checked"
+                        : "";
+
+                    row += `
+                    <td class="text-center">
+
+                        <div class="form-check form-switch d-flex justify-content-center mb-0">
+
+                            <input
+                                class="form-check-input rbac-switch"
+                                type="checkbox"
+                                role="switch"
+                                ${checked}
+                                aria-label="${action} ${module.name}"
+                                onchange="updateRbacPermission(
+                                    '${module.id}',
+                                    '${action}',
+                                    this.checked
+                                )">
+
+                        </div>
+
+                    </td>
+                `;
+
+                }
+
+            });
+
+            row += "</tr>";
+
+            tbody.innerHTML += row;
+
+        });
+
+    }
+
+
+    /* =========================================
+       UPDATE INDIVIDUAL PERMISSION
+    ========================================= */
+
+    function updateRbacPermission(moduleId, action, enabled) {
+
+        rbacCurrentPermissions[moduleId][action] = enabled;
+
+        updatePermissionSummary();
+
+    }
+
+
+    /* =========================================
+       MASTER TOGGLE
+    ========================================= */
+
+    function updateAllModules(enabled) {
+
+        rbacModules.forEach(module => {
+
+            module.actions.forEach(action => {
+
+                rbacCurrentPermissions[module.id][action] = enabled;
+
+            });
+
+        });
+
+        renderPermissionMatrix();
+        updatePermissionSummary();
+
+    }
+
+
+    /* =========================================
+       PERMISSION SUMMARY
+    ========================================= */
+
+    function updatePermissionSummary() {
+
+        let enabledCount = 0;
+        let totalCount = 0;
+
+        let allEnabled = true;
+        let anyEnabled = false;
+
+        const preview = document.getElementById("permissionPreview");
+
+        preview.innerHTML = "";
+
+        rbacModules.forEach(module => {
+
+            const enabledActions = [];
+
+            module.actions.forEach(action => {
+
+                totalCount++;
+
+                const enabled = rbacCurrentPermissions[module.id][action];
+
+                if (enabled) {
+
+                    enabledCount++;
+                    anyEnabled = true;
+
+                    enabledActions.push(rbacActionLabels[action]);
+
+                } else {
+
+                    allEnabled = false;
+
+                }
+
+            });
+
+            if (enabledActions.length > 0) {
+
+                preview.innerHTML += `
+                <li>
+                    <i class="bi bi-check-circle-fill preview-icon"></i>
+
+                    <strong>${module.name}</strong>
+
+                    <span class="text-muted">
+                        — ${enabledActions.join(", ")}
+                    </span>
+                </li>
+            `;
+
+            }
+
+        });
+
+        document.getElementById("enabledActions").textContent =
+            `${enabledCount} / ${totalCount}`;
+
+        const masterToggle = document.getElementById("allModules");
+
+        masterToggle.checked = allEnabled;
+        masterToggle.indeterminate = anyEnabled && !allEnabled;
+
+    }
+
+
+    /* =========================================
+       ROLE SELECTION
+    ========================================= */
+
+    document.getElementById("roleSelect").addEventListener("change", function () {
+
+        initialiseRolePermissions(this.value);
+
+    });
+
+
+    /* =========================================
+       MASTER TOGGLE EVENT
+    ========================================= */
+
+    document.getElementById("allModules").addEventListener("change", function () {
+
+        updateAllModules(this.checked);
+
+    });
+
+
+    /* =========================================
+       RESET ROLE PREVIEW
+    ========================================= */
+
+    function resetRolePermissions() {
+
+        rbacCurrentPermissions = JSON.parse(
+            JSON.stringify(rbacOriginalPermissions)
+        );
+
+        rbacActiveModule = "all";
+
+        renderModuleNavigation();
+        renderPermissionMatrix();
+        updatePermissionSummary();
+
+    }
+
+
+    /* =========================================
+       INITIAL LOAD
+    ========================================= */
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // Map sidebar query parameters to page sections
+        const sectionMap = {
+            "site-settings": "general-section",
+            "software-information": "software-section",
+            "email": "email-section",
+            "localization": "localization-section",
+            "maintenance": "maintenance-section",
+            "database-backups": "database-section",
+            "system-health": "health-section",
+            "access-control": "access-section",
+            "activity-logs": "activity-section",
+            "account-security": "security-section"
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const requestedTab = params.get("section") || "site-settings";
+
+        const selectedSection =
+            sectionMap[requestedTab] || "general-section";
+
+        document.querySelectorAll(".settings-section")
+            .forEach(section => section.classList.add("d-none"));
+
+        const activeSection = document.getElementById(selectedSection);
+
+        if (activeSection) {
+            activeSection.classList.remove("d-none");
+        }
+
+        // Initialise RBAC permissions
+        const roleSelect = document.getElementById("roleSelect");
+
+        if (roleSelect) {
+            initialiseRolePermissions(roleSelect.value);
+        }
+
+    });
+
+
+
 </script>
 
 </body>

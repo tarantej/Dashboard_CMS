@@ -204,51 +204,185 @@
 
                     <hr class="sidebar-divider">
 
+
                 <!-- Settings -->
-                        <div class="sidebar-heading">
-                            Settings
-                        </div>
+                <div class="sidebar-heading">
+                    Settings
+                </div>
 
+                <li class="nav-item">
 
-                    <li class="nav-item">
+                    <a class="nav-link collapsed"
+                       href="#"
+                       data-bs-toggle="collapse"
+                       data-bs-target="#collapseSettings">
 
-                        <a class="nav-link collapsed"
-                           href="#"
-                           data-bs-toggle="collapse"
-                           data-bs-target="#collapseSettings">
+                        <i class="bi bi-gear"></i>
+                        <span>Settings</span>
+                        <i class="bi bi-chevron-right ms-auto"></i>
+                    </a>
 
-                            <i class="bi bi-gear"></i>
-                            <span>Settings</span>
+                    <div id="collapseSettings"
+                         class="collapse"
+                         data-bs-parent="#accordionSidebar">
 
-                            <i class="bi bi-chevron-right ms-auto"></i>
-                        </a>
+                        <div class="collapse-inner">
 
-                        <div id="collapseSettings"
-                             class="collapse"
-                             data-bs-parent="#accordionSidebar">
+                            <!-- Profile -->
+                            <a class="collapse-item" th:href="@{/profile}">
+                                Profile
+                            </a>
 
-                            <div class="collapse-inner">
+                            <!-- Account Settings -->
+                            <div class="submenu-item">
 
-                                <a class="collapse-item" th:href="@{/profile}">
-                                    Profile
+                                <a class="nav-link collapsed"
+                                   href="#"
+                                   data-bs-toggle="collapse"
+                                   data-bs-target="#collapseAccountSettings">
+
+                                    <span>Account Settings</span>
+                                    <i class="bi bi-chevron-right ms-auto"></i>
                                 </a>
 
-                                <a class="collapse-item" th:href="@{/account-settings}">
-                                    Account Settings
+                                <div id="collapseAccountSettings" class="collapse">
+
+                                    <a class="collapse-item" th:href="@{/account-settings(section='account')}">
+                                        Account
+                                    </a>
+
+                                    <a class="collapse-item" th:href="@{/account-settings(section='security')}">
+                                        Security
+                                    </a>
+
+                                    <a class="collapse-item" th:href="@{/account-settings(section='notifications')}">
+                                        Notifications
+                                    </a>
+
+                                    <a class="collapse-item" th:href="@{/account-settings(section='danger-zone')}">
+                                        Danger Zone
+                                    </a>
+
+
+                                    <!-- <a href="#" class="list-group-item list-group-item-action border-0 mb-2">-->
+                                    <!--     <div class="d-flex align-items-start">-->
+                                    <!--         <i class="bi bi-palette me-3 mt-1"></i>-->
+
+                                    <!--         <div>-->
+                                    <!--             <div class="fw-bold">-->
+                                    <!--                 Appearance-->
+                                    <!--             </div>-->
+
+                                    <!--             <small class="text-muted">-->
+                                    <!--                 Customize your dashboard-->
+                                    <!--             </small>-->
+                                    <!--         </div>-->
+                                    <!--     </div>-->
+                                    <!-- </a>-->
+
+                                    <!-- <a href="#" class="list-group-item list-group-item-action border-0 mb-2">-->
+                                    <!--     <div class="d-flex align-items-start">-->
+                                    <!--         <i class="bi bi-credit-card me-3 mt-1"></i>-->
+
+                                    <!--         <div>-->
+                                    <!--             <div class="fw-bold">-->
+                                    <!--                 Billing-->
+                                    <!--             </div>-->
+
+                                    <!--             <small class="text-muted">-->
+                                    <!--                 Manage your subscription-->
+                                    <!--             </small>-->
+                                    <!--         </div>-->
+                                    <!--     </div>-->
+                                    <!-- </a>-->
+
+                                </div>
+                            </div>
+
+                            <!-- System Settings -->
+                            <div class="submenu-item">
+
+                                <a class="nav-link collapsed"
+                                   href="#"
+                                   data-bs-toggle="collapse"
+                                   data-bs-target="#collapseSystemSettings">
+
+                                    <span>System Settings</span>
+                                    <i class="bi bi-chevron-right ms-auto"></i>
                                 </a>
 
-                                <a class="collapse-item" th:href="@{/system-settings}">
-                                    System Settings
-                                </a>
+                                <div id="collapseSystemSettings" class="collapse">
 
+                                    <!-- General Settings -->
+                                    <div class="sidebar-heading">
+                                        General Settings
+                                    </div>
+
+                                    <a class="collapse-item" th:href="@{/system-settings(section='site-settings')}">
+                                        Site Settings
+                                    </a>
+
+                                    <a class="collapse-item" th:href="@{/system-settings(section='software-information')}">
+                                        Software Information
+                                    </a>
+
+                                    <a class="collapse-item" th:href="@{/system-settings(section='email')}">
+                                        Email
+                                    </a>
+
+                                    <a class="collapse-item" th:href="@{/system-settings(section='localization')}">
+                                        Localization
+                                    </a>
+
+                                    <hr class="sidebar-divider">
+
+                                    <!-- System Management -->
+                                    <div class="sidebar-heading">
+                                        System Management
+                                    </div>
+
+                                    <a class="collapse-item" th:href="@{/system-settings(section='maintenance')}">
+                                        Maintenance
+                                    </a>
+
+                                    <a class="collapse-item" th:href="@{/system-settings(section='database-backups')}">
+                                        Database & Backups
+                                    </a>
+
+                                    <a class="collapse-item" th:href="@{/system-settings(section='system-health')}">
+                                        System Health
+                                    </a>
+
+
+                                    <hr class="sidebar-divider">
+
+                                    <!-- Administration -->
+                                    <div class="sidebar-heading">
+                                        Administration
+                                    </div>
+
+                                    <a class="collapse-item" th:href="@{/system-settings(section='access-control')}">
+                                        Access Control
+                                    </a>
+
+                                    <a class="collapse-item" th:href="@{/system-settings(section='activity-logs')}">
+                                        Activity Logs
+                                    </a>
+
+                                    <a class="collapse-item" th:href="@{/system-settings(section='account-security')}">
+                                        Account & Security
+                                    </a>
+
+                                </div>
                             </div>
 
                         </div>
+                    </div>
+                </li>
 
-                    </li>
 
 
-                    <hr class="sidebar-divider">
+                <hr class="sidebar-divider">
 
                     <!-- Logout -->
 
@@ -264,11 +398,6 @@
                         </a>
 
                     </li>
-
-
-
-
-
 
 
         <!-- OTHER -->
@@ -293,9 +422,9 @@
         <hr class="sidebar-divider">
 
         <!-- Sidebar Toggler (Sidebar) -->
-        <div class="text-center d-none d-md-inline">
-            <button class="rounded-circle border-0" id="sidebarToggle"></button>
-        </div>
+<!--        <div class="text-center d-none d-md-inline">-->
+<!--            <button class="rounded-circle border-0" id="sidebarToggle"></button>-->
+<!--        </div>-->
 
     </ul>
 

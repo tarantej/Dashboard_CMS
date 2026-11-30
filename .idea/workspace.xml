@@ -5,8 +5,42 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9d1470cc-d5df-42e9-b917-d831b8300cbc" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.playwright-cli/page-2026-11-30T06-26-32-356Z.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dashboard/rbac/Permission.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dashboard/rbac/PermissionAction.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dashboard/rbac/PermissionEffect.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dashboard/rbac/PermissionEvaluator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dashboard/rbac/PermissionRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dashboard/rbac/ProjectMembership.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dashboard/rbac/ProjectMembershipRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dashboard/rbac/ProjectMembershipRole.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dashboard/rbac/RolePermission.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dashboard/rbac/RolePermissionRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dashboard/rbac/UserPermissionOverride.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/dashboard/rbac/UserPermissionOverrideRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/com/dashboard/rbac/PermissionEvaluatorTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-com.dashboard.DashboardApplicationTests.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-com.dashboard.ProjectRepositoryMappingTests.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-com.dashboard.UserAdminServiceTests.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/surefire-reports/TEST-com.dashboard.rbac.PermissionEvaluatorTests.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/surefire-reports/com.dashboard.DashboardApplicationTests.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/surefire-reports/com.dashboard.ProjectRepositoryMappingTests.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/surefire-reports/com.dashboard.UserAdminServiceTests.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/surefire-reports/com.dashboard.rbac.PermissionEvaluatorTests.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/Dashboard/User/users-index.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/Dashboard/User/users-index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/dashboard/controller/UserSettingController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/dashboard/controller/UserSettingController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/css/dashboard-cms.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/css/dashboard-cms.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/Dashboard/User/account-settings.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/Dashboard/User/account-settings.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/Dashboard/User/system-settings.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/Dashboard/User/system-settings.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/templates/Dashboard/fragments/sidebar.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/templates/Dashboard/fragments/sidebar.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/static/css/dashboard-cms.css" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/static/css/dashboard-cms.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/Dashboard/User/account-settings.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/templates/Dashboard/User/account-settings.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/Dashboard/User/system-settings.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/templates/Dashboard/User/system-settings.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/templates/Dashboard/fragments/sidebar.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/templates/Dashboard/fragments/sidebar.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
