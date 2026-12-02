@@ -29,29 +29,35 @@ public class SecurityConfig
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        // Dashboard - Pages (Admin only)
-                        .requestMatchers(
-                                "/dashboard/pages/**"
-                        ).hasAnyRole("SUPER_ADMIN", "ADMINISTRATOR")
-
-                        // Dashboard - Users (Admin only)
+                        // User administration
                         .requestMatchers(
                                 "/admin/users/**"
                         ).hasAnyRole("SUPER_ADMIN", "ADMINISTRATOR")
 
-                        .requestMatchers("/projects/**")
-                        .authenticated()
-                        // Dashboard - General
+                        // Dashboard Pages: administrative access
                         .requestMatchers(
-                                "/dashboard",
-                                "/blank",
+                                "/dashboard/pages/**"
+                        ).hasAnyRole("SUPER_ADMIN", "ADMINISTRATOR")
+
+                        // System Settings: Super Admin and Administrator only
+                        .requestMatchers(
+                                "/system-settings",
+                                "/system-settings/**"
+                        ).hasAnyRole("SUPER_ADMIN", "ADMINISTRATOR")
+
+                        // Project routes: authenticated users for now.
+                        // Project-scoped RBAC enforcement is still required.
+                        .requestMatchers("/projects/**").authenticated()
+
+                        // Personal account routes
+                        .requestMatchers(
                                 "/profile",
                                 "/account-settings",
-                                "/system-settings",
                                 "/activity-log",
                                 "/notifications",
                                 "/messages",
-                                "/projects/**"
+                                "/dashboard",
+                                "/blank"
                         ).authenticated()
 
                         // Public routes

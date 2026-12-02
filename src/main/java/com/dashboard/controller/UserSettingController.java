@@ -25,17 +25,30 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import com.dashboard.repository.UserRepository;
 
+import com.dashboard.service.RolePermissionService;
 
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseBody;
+import java.util.Map;
 
 @Controller
 public class UserSettingController
 {
+
+    public record UserAccessRequest(
+            Integer userId,
+            Map<String, String> overrides
+    ) {}
 
     @Autowired
     private UserRepository userRepository;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private RolePermissionService rolePermissionService;
 
 
     @GetMapping("/profile")
@@ -327,6 +340,8 @@ public class UserSettingController
     public String UserSystemSettings(
             Authentication authentication,
             @RequestParam(defaultValue = "site-settings") String section,
+            @RequestParam(defaultValue = "PROJECT_MANAGER") String selectedRole,
+            @RequestParam(required = false) Integer selectedUserId,
             Model model) {
 
         model.addAttribute("username", authentication.getName());
@@ -353,12 +368,126 @@ public class UserSettingController
 
         model.addAttribute("activeSection", section);
 
+        // Access Control: load database-backed RBAC information
+        if ("access-control".equals(section)) {
+
+            var roles = rolePermissionService.getAllRoles();
+
+            // Validate selected role against the database
+            final String requestedRole = selectedRole;
+
+            boolean roleExists = roles.stream()
+                    .anyMatch(r -> r.getRole().equals(requestedRole));
+
+            if (!roleExists) {
+                selectedRole = "PROJECT_MANAGER";
+            }
+
+            model.addAttribute("roles", roles);
+
+            model.addAttribute(
+                    "users",
+                    rolePermissionService.getAllUsers()
+            );
+
+            model.addAttribute(
+                    "permissionCatalogue",
+                    rolePermissionService.getAllPermissions()
+            );
+
+            model.addAttribute("selectedRole", selectedRole);
+
+            model.addAttribute(
+                    "rolePermissions",
+                    rolePermissionService.getRolePermissions(selectedRole)
+            );
+
+            if (selectedUserId != null) {
+
+                DashboardUsers selectedUser = userRepository.findById(selectedUserId)
+                        .orElse(null);
+
+                if (selectedUser != null) {
+                    model.addAttribute("selectedUser", selectedUser);
+
+                    model.addAttribute(
+                            "userRolePermissions",
+                            rolePermissionService.getRolePermissions(
+                                    selectedUser.getUserRole()
+                            )
+                    );
+
+                    var userOverrideEffects = new java.util.HashMap<String, String>();
+
+                    rolePermissionService.getUserOverrides(selectedUserId)
+                            .forEach(override -> userOverrideEffects.put(
+                                    override.getPermission().getPermissionKey(),
+                                    override.getEffect().name()
+                            ));
+
+                    model.addAttribute("userOverrideEffects", userOverrideEffects);
+                }
+            }
+        }
+
         model.addAttribute(
                 "pageTitle",
                 "System Settings / " + sectionTitle
         );
 
         return "Dashboard/User/system-settings";
+    }
+
+    @PostMapping("/system-settings/user-access")
+    @ResponseBody
+    public ResponseEntity<Map<String, String>> saveUserAccess(
+            Authentication authentication,
+            @RequestBody UserAccessRequest request) {
+
+        if (request == null
+                || request.userId() == null
+                || request.overrides() == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "Invalid user access request."));
+        }
+
+        DashboardUsers actor = userRepository
+                .findByUsername(authentication.getName())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        DashboardUsers target = userRepository
+                .findById(request.userId())
+                .orElseThrow(() -> new IllegalArgumentException("Target user not found"));
+
+        String actorRole = actor.getUserRole();
+        String targetRole = target.getUserRole();
+
+        boolean isSuperAdmin = "SUPER_ADMIN".equals(actorRole);
+        boolean isAdministrator = "ADMINISTRATOR".equals(actorRole);
+
+        if (!isSuperAdmin && !isAdministrator) {
+            return ResponseEntity.status(403)
+                    .body(Map.of("error", "Access denied."));
+        }
+
+        if ("SUPER_ADMIN".equals(targetRole)) {
+            return ResponseEntity.status(403)
+                    .body(Map.of("error", "Super Admin permissions cannot be modified."));
+        }
+
+        if ("ADMINISTRATOR".equals(targetRole) && !isSuperAdmin) {
+            return ResponseEntity.status(403)
+                    .body(Map.of("error", "Only Super Admin can modify Administrator permissions."));
+        }
+
+        rolePermissionService.saveUserOverrides(
+                request.userId(),
+                request.overrides()
+        );
+
+        return ResponseEntity.ok(
+                Map.of("message", "User access permissions saved successfully.")
+        );
     }
 
     @GetMapping("/activity-log")

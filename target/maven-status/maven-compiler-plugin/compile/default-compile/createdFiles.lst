@@ -25,6 +25,7 @@ com\dashboard\service\TechnologyService.class
 com\dashboard\DashboardUsers.class
 com\dashboard\config\OAuth2LoginSuccessHandler.class
 com\dashboard\service\MailService.class
+com\dashboard\controller\UserSettingController$UserAccessRequest.class
 com\dashboard\repository\TechnologyRepo.class
 com\dashboard\repository\UserRoleRepository.class
 com\dashboard\UserRole.class
@@ -35,6 +36,7 @@ com\dashboard\ProjectType.class
 com\dashboard\controller\ErrorController.class
 com\dashboard\controller\ProjectController.class
 com\dashboard\service\PageService.class
+com\dashboard\service\RolePermissionService.class
 com\dashboard\rbac\PermissionAction.class
 com\dashboard\service\ProjectService.class
 com\dashboard\repository\PageRepository.class

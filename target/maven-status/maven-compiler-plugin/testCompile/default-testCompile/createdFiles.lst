@@ -2,3 +2,4 @@ com\dashboard\DashboardApplicationTests.class
 com\dashboard\ProjectRepositoryMappingTests.class
 com\dashboard\rbac\PermissionEvaluatorTests.class
 com\dashboard\UserAdminServiceTests.class
+com\dashboard\rbac\PermissionEvaluatorIntegrationTests.class

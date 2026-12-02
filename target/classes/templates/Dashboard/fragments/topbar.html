@@ -164,12 +164,15 @@
             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <span class="mr-2 d-none d-lg-inline text-gray-600">
-                    Hi, <span th:text="${currentUserFirstName}"></span>
+                    Hi, <span th:text="${first_name}"></span>
                 </span>
                 <img class="img-profile rounded-circle"
-                     th:src="${currentUserProfilePicture != null}
-        ? @{'/uploads/profile/' + ${currentUserProfilePicture}}
-        : @{'/img/default-avatar.png'}">
+                     th:src="${profile_picture != null and !profile_picture.isBlank()}
+        ? @{/uploads/profile/{filename}(filename=${profile_picture})}
+        : (${oauth_picture != null and !oauth_picture.isBlank()}
+            ? ${oauth_picture}
+            : @{/img/default-avatar.png})"
+                     alt="Profile picture">
             </a>
             <!-- Dropdown - User Information -->
             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"

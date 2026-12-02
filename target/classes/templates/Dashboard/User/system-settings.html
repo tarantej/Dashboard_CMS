@@ -516,29 +516,11 @@
                                                         </label>
 
                                                         <select id="roleSelect" class="form-select">
-                                                            <option value="SUPER_ADMIN">SUPER_ADMIN</option>
-                                                            <option value="ADMINISTRATOR">ADMINISTRATOR</option>
-                                                            <option value="PROJECT_MANAGER" selected>PROJECT_MANAGER</option>
-                                                            <option value="PROJECT_LEAD">PROJECT_LEAD</option>
-                                                            <option value="DEVELOPER">DEVELOPER</option>
-                                                            <option value="SOFTWARE_TESTER">SOFTWARE_TESTER</option>
-                                                            <option value="CONTENT_EDITOR">CONTENT_EDITOR</option>
-                                                            <option value="CONTENT_MANAGER">CONTENT_MANAGER</option>
-                                                            <option value="DEVOPS_ENGINEER">DEVOPS_ENGINEER</option>
-                                                            <option value="EMPLOYEE">EMPLOYEE</option>
-                                                            <option value="INTERN">INTERN</option>
-                                                            <option value="DEVELOPER_LEAD">DEVELOPER_LEAD</option>
-                                                            <option value="SENIOR_DEVELOPER">SENIOR_DEVELOPER</option>
-                                                            <option value="SOFTWARE_ARCHITECT">SOFTWARE_ARCHITECT</option>
-                                                            <option value="QA_LEAD">QA_LEAD</option>
-                                                            <option value="AUTOMATION_TESTER">AUTOMATION_TESTER</option>
-                                                            <option value="DEVOPS_LEAD">DEVOPS_LEAD</option>
-                                                            <option value="CLOUD_ENGINEER">CLOUD_ENGINEER</option>
-                                                            <option value="SYSTEM_ADMINISTRATOR">SYSTEM_ADMINISTRATOR</option>
-                                                            <option value="DATABASE_ADMINISTRATOR">DATABASE_ADMINISTRATOR</option>
-                                                            <option value="CYBERSECURITY_ENGINEER">CYBERSECURITY_ENGINEER</option>
-                                                            <option value="SECURITY_ANALYST">SECURITY_ANALYST</option>
-                                                            <option value="BUSINESS_ANALYST">BUSINESS_ANALYST</option>
+                                                            <option th:each="role : ${roles}"
+                                                                    th:value="${role.role}"
+                                                                    th:text="${role.role}"
+                                                                    th:selected="${role.role == selectedRole}">
+                                                            </option>
                                                         </select>
                                                     </div>
 
@@ -707,15 +689,45 @@
                                     <div id="user-access" class="access-tab d-none">
 
                                         <div class="row g-3">
-                                            <div class="col-md-5"><label class="form-label fw-semibold" for="userSelect">User (sample)</label><select id="userSelect" class="form-select"><option>Priya Sharma — Content Editor</option><option>Arjun Mehta — Project Manager</option><option>Meera Nair — Developer</option></select></div>
+                                            <div class="col-md-5">
+                                                <label class="form-label fw-semibold" for="userSelect">
+                                                    Select User
+                                                </label>
+
+                                                <select id="userSelect" class="form-select"
+                                                        onchange="loadUserAccess(this.value)">
+
+                                                    <option value="">Select a user</option>
+
+                                                    <option th:each="user : ${users}"
+                                                            th:value="${user.userId}"
+                                                            th:text="${user.firstName + ' ' + user.lastName + ' (' + user.username + ')'}"
+                                                            th:selected="${selectedUser != null and selectedUser.userId == user.userId}">
+                                                    </option>
+
+                                                </select>
+                                            </div>
                                             <div class="col-md-7"><div class="alert alert-info small mb-0"><i class="bi bi-person-gear me-2"></i>Overrides supplement or restrict the selected user’s role defaults. No users are loaded yet.</div></div>
                                         </div>
                                         <div class="table-responsive border rounded mt-3 access-matrix">
-                                            <table class="table table-sm align-middle mb-0"><thead><tr><th>Permission</th><th>Role default</th><th>Override</th><th>Effective preview</th></tr></thead><tbody>
-                                            <tr><td>Project Gallery · Publish</td><td><span class="badge text-bg-light border">Not granted</span></td><td><select class="form-select form-select-sm"><option>Allow</option><option>Inherit</option><option>Deny</option></select></td><td><span class="badge text-bg-success">Allowed</span></td></tr>
-                                            <tr><td>Media Library · Delete</td><td><span class="badge text-bg-success">Granted</span></td><td><select class="form-select form-select-sm"><option>Deny</option><option>Inherit</option><option>Allow</option></select></td><td><span class="badge text-bg-danger">Denied</span></td></tr>
-                                            <tr><td>Activity Logs · View</td><td><span class="badge text-bg-light border">Not granted</span></td><td><select class="form-select form-select-sm"><option>Inherit</option><option>Allow</option><option>Deny</option></select></td><td><span class="badge text-bg-secondary">Not granted</span></td></tr>
-                                            </tbody></table>
+                                            <table class="table table-sm align-middle mb-0">
+                                                <thead>
+                                                <tr>
+                                                    <th>Permission</th>
+                                                    <th>Role Default</th>
+                                                    <th>Override</th>
+                                                    <th>Effective Access</th>
+                                                </tr>
+                                                </thead>
+
+                                                <tbody id="userPermissionMatrix">
+                                                <tr>
+                                                    <td colspan="4" class="text-center text-muted py-4">
+                                                        Select a user to view their permissions.
+                                                    </td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
                                         </div>
 
                                     </div>
@@ -739,12 +751,20 @@
                                     </div>
 
                                     <div class="text-end mt-3">
-                                        <button type="button" class="btn btn-outline-secondary me-2" onclick="resetAccessPreview()">
+                                        <button type="button"
+                                                id="resetUserAccessButton"
+                                                class="btn btn-outline-secondary me-2"
+                                                onclick="resetUserAccessOverrides()">
+                                            <i class="bi bi-arrow-counterclockwise me-2"></i>
                                             Reset
                                         </button>
 
-                                        <button type="button" class="btn btn-primary-orange" disabled title="Persistence will be added in a later phase">
-                                            <i class="bi bi-save me-2"></i>Save Preview (not connected)
+                                        <button type="button"
+                                                id="saveUserAccessButton"
+                                                class="btn btn-primary"
+                                                title="Save individual user permission overrides">
+                                            <i class="bi bi-save me-2"></i>
+                                            Save User Access
                                         </button>
                                     </div>
 
@@ -1013,7 +1033,7 @@
 </style>
 
 <!-- SECTION NAVIGATION -->
-<script>
+<script th:inline="javascript">
     function showSection(sectionId, menuItem) {
 
         document.querySelectorAll('.settings-section')
@@ -1076,64 +1096,40 @@
    RBAC ROLE ACCESS DATA
 ========================================= */
 
-    const rbacModules = [
-        {
-            id: "dashboard",
-            name: "Dashboard",
-            description: "Access the main dashboard and analytics.",
-            icon: "bi-house",
-            actions: ["view"]
-        },
-        {
-            id: "users",
-            name: "User Management",
-            description: "Manage users, roles and access.",
-            icon: "bi-people",
-            actions: ["view", "create", "edit", "delete"]
-        },
-        {
-            id: "projects",
-            name: "Projects",
-            description: "Create, edit and manage projects.",
-            icon: "bi-folder",
-            actions: ["view", "create", "edit", "delete"]
-        },
-        {
-            id: "pages",
-            name: "Pages",
-            description: "Manage CMS pages and content.",
-            icon: "bi-file-earmark-text",
-            actions: ["view", "create", "edit", "delete"]
-        },
-        {
-            id: "media",
-            name: "Media Library",
-            description: "Upload and manage media files.",
-            icon: "bi-image",
-            actions: ["view", "create", "edit", "delete"]
-        },
-        {
-            id: "technologies",
-            name: "Technologies",
-            description: "Manage technology tags and stack.",
-            icon: "bi-code-slash",
-            actions: ["view", "create", "edit", "delete"]
-        },
-        {
-            id: "activity",
-            name: "Activity Logs",
-            description: "View system and user activity logs.",
-            icon: "bi-list-ul",
-            actions: ["view"]
-        },
-        {
-            id: "settings",
-            name: "System Settings",
-            description: "Configure application and CMS settings.",
-            icon: "bi-gear",
-            actions: ["view", "edit"]
-        }
-    ];
+    // Database-backed RBAC data supplied by Spring Boot
+    const permissionCatalogue =
+        /*[[${permissionCatalogue}]]*/ [];
+
+    const rolePermissionDefaults =
+        /*[[${rolePermissions}]]*/ {};
+
+    const selectedRoleFromServer =
+        /*[[${selectedRole}]]*/ "PROJECT_MANAGER";
+
+    const userRolePermissionData =
+        /*[[${userRolePermissions}]]*/ {};
+
+    const userOverrideEffectData =
+        /*[[${userOverrideEffects}]]*/ {};
+
+    const selectedUserIdFromServer =
+        /*[[${selectedUser != null ? selectedUser.userId : null}]]*/ null;
+
+    let currentUserOverrideEffects = {
+        ...userOverrideEffectData
+    };
+
+    const originalUserOverrideEffects = {
+        ...userOverrideEffectData
+    };
+
+    // Database actions mapped to UI labels
+    const rbacActionMap = {
+        VIEW: "view",
+        CREATE: "create",
+        UPDATE: "edit",
+        DELETE: "delete"
+    };
 
     const rbacActionLabels = {
         view: "View",
@@ -1142,114 +1138,68 @@
         delete: "Delete"
     };
 
-    /*
-     * Sample organisational role defaults.
-     * These are mock values, not persisted permissions.
-     */
+    // Build modules from the database permission catalogue
+    const rbacActions = ["view", "create", "edit", "delete"];
 
-    const rbacRoleProfiles = {
+    const moduleMap = new Map();
 
-        SUPER_ADMIN: {
-            users: 1,
-            permissions: "all"
-        },
+    (permissionCatalogue || []).forEach(permission => {
 
-        ADMINISTRATOR: {
-            users: 4,
-            permissions: "all"
-        },
-
-        PROJECT_MANAGER: {
-            users: 8,
-            permissions: {
-                dashboard: ["view"],
-                users: ["view"],
-                projects: ["view", "create", "edit"],
-                pages: ["view", "create", "edit"],
-                media: ["view", "create", "edit"],
-                technologies: ["view", "create"],
-                activity: ["view"],
-                settings: ["view"]
-            }
-        },
-
-        PROJECT_LEAD: {
-            users: 3,
-            permissions: "all"
-        },
-
-        EMPLOYEE: {
-            users: 12,
-            permissions: {
-                dashboard: ["view"],
-                projects: ["view"],
-                pages: ["view"],
-                media: ["view"],
-                technologies: ["view"],
-                activity: [],
-                settings: []
-            }
-        },
-
-        INTERN: {
-            users: 2,
-            permissions: {
-                dashboard: ["view"],
-                projects: ["view"],
-                pages: ["view"],
-                media: ["view"],
-                technologies: ["view"]
-            }
+        if (!permission || !permission.moduleName || !permission.permissionKey) {
+            return;
         }
-    };
 
-    let rbacCurrentPermissions = {};
-    let rbacOriginalPermissions = {};
-    let rbacCurrentRole = "PROJECT_MANAGER";
-    let rbacActiveModule = "all";
+        const moduleName = permission.moduleName;
+        const action = rbacActionMap[permission.action];
+
+        if (!moduleMap.has(moduleName)) {
+            moduleMap.set(moduleName, {
+                id: moduleName.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+                name: moduleName,
+                description: `Manage ${moduleName} permissions.`,
+                icon: "bi-grid",
+                permissionKeys: {}
+            });
+        }
+
+        if (action) {
+            moduleMap.get(moduleName).permissionKeys[action] =
+                permission.permissionKey;
+        }
+    });
+
+    const rbacModules = Array.from(moduleMap.values())
+        .sort((a, b) => a.name.localeCompare(b.name));
+
 
 
     /* =========================================
        INITIALISE ROLE PERMISSIONS
     ========================================= */
 
+
     function initialiseRolePermissions(role) {
-
-        const profile = rbacRoleProfiles[role] || {
-            users: 0,
-            permissions: {}
-        };
-
         rbacCurrentRole = role;
-
         rbacCurrentPermissions = {};
 
         rbacModules.forEach(module => {
-
             rbacCurrentPermissions[module.id] = {};
 
-            module.actions.forEach(action => {
+            rbacActions.forEach(action => {
+                const permissionKey = module.permissionKeys[action];
 
-                let enabled = false;
-
-                if (profile.permissions === "all") {
-                    enabled = true;
-                } else {
-                    enabled = profile.permissions?.[module.id]?.includes(action) || false;
-                }
-
-                rbacCurrentPermissions[module.id][action] = enabled;
-
+                rbacCurrentPermissions[module.id][action] =
+                    permissionKey
+                        ? rolePermissionDefaults[permissionKey] === true
+                        : false;
             });
-
         });
 
         rbacOriginalPermissions = JSON.parse(
             JSON.stringify(rbacCurrentPermissions)
         );
 
-        document.getElementById("assignedUsers").textContent = profile.users;
-
+        document.getElementById("assignedUsers").textContent = "Not loaded";
         document.getElementById("summaryRole").textContent = role;
 
         rbacActiveModule = "all";
@@ -1258,6 +1208,7 @@
         renderPermissionMatrix();
         updatePermissionSummary();
     }
+
 
 
     /* =========================================
@@ -1308,10 +1259,9 @@
        PERMISSION MATRIX
     ========================================= */
 
+
     function renderPermissionMatrix() {
-
         const tbody = document.getElementById("permissionMatrix");
-
         tbody.innerHTML = "";
 
         const visibleModules = rbacActiveModule === "all"
@@ -1319,7 +1269,6 @@
             : rbacModules.filter(module => module.id === rbacActiveModule);
 
         visibleModules.forEach(module => {
-
             let row = `
             <tr>
                 <td>
@@ -1328,55 +1277,37 @@
                 </td>
         `;
 
-            ["view", "create", "edit", "delete"].forEach(action => {
+            rbacActions.forEach(action => {
+                const permissionKey = module.permissionKeys[action];
+                const checked =
+                    rbacCurrentPermissions[module.id][action] ? "checked" : "";
 
-                if (!module.actions.includes(action)) {
-
-                    row += `
-                    <td class="text-center">
-                        <span class="text-muted">—</span>
-                    </td>
-                `;
-
-                } else {
-
-                    const checked = rbacCurrentPermissions[module.id][action]
-                        ? "checked"
-                        : "";
-
-                    row += `
-                    <td class="text-center">
-
-                        <div class="form-check form-switch d-flex justify-content-center mb-0">
-
-                            <input
-                                class="form-check-input rbac-switch"
-                                type="checkbox"
-                                role="switch"
-                                ${checked}
-                                aria-label="${action} ${module.name}"
-                                onchange="updateRbacPermission(
-                                    '${module.id}',
-                                    '${action}',
-                                    this.checked
-                                )">
-
-                        </div>
-
-                    </td>
-                `;
-
-                }
-
+                row += `
+                <td class="text-center">
+                    <div class="form-check form-switch d-flex justify-content-center mb-0">
+                        <input
+                            class="form-check-input rbac-switch"
+                            type="checkbox"
+                            role="switch"
+                            ${checked}
+                            ${permissionKey ? "" : "disabled"}
+                            aria-label="${rbacActionLabels[action]} ${module.name}"
+                            title="${permissionKey || "Permission definition missing"}"
+                            onchange="updateRbacPermission(
+                                '${module.id}',
+                                '${action}',
+                                this.checked
+                            )">
+                    </div>
+                </td>
+            `;
             });
 
             row += "</tr>";
-
             tbody.innerHTML += row;
-
         });
-
     }
+
 
 
     /* =========================================
@@ -1396,22 +1327,20 @@
        MASTER TOGGLE
     ========================================= */
 
+
     function updateAllModules(enabled) {
-
         rbacModules.forEach(module => {
-
-            module.actions.forEach(action => {
-
-                rbacCurrentPermissions[module.id][action] = enabled;
-
+            rbacActions.forEach(action => {
+                if (module.permissionKeys[action]) {
+                    rbacCurrentPermissions[module.id][action] = enabled;
+                }
             });
-
         });
 
         renderPermissionMatrix();
         updatePermissionSummary();
-
     }
+
 
 
     /* =========================================
@@ -1434,9 +1363,11 @@
 
             const enabledActions = [];
 
-            module.actions.forEach(action => {
+            rbacActions.forEach(action => {
 
-                totalCount++;
+                if (module.permissionKeys[action]) {
+                    totalCount++;
+                }
 
                 const enabled = rbacCurrentPermissions[module.id][action];
 
@@ -1483,6 +1414,154 @@
 
     }
 
+    function loadUserAccess(userId) {
+
+        if (!userId) {
+            return;
+        }
+
+        window.location.href =
+            "/system-settings?section=access-control&selectedUserId="
+            + encodeURIComponent(userId);
+    }
+
+    function renderUserPermissionMatrix() {
+
+        const tbody = document.getElementById("userPermissionMatrix");
+
+        if (!tbody) return;
+
+        tbody.innerHTML = "";
+
+        if (!selectedUserIdFromServer) {
+            tbody.innerHTML = `
+            <tr>
+                <td colspan="4" class="text-center text-muted py-4">
+                    Select a user to view their permissions.
+                </td>
+            </tr>`;
+            return;
+        }
+
+        permissionCatalogue.forEach(permission => {
+
+            const key = permission.permissionKey;
+            const roleGranted = userRolePermissionData[key] === true;
+            const override = currentUserOverrideEffects[key] || "INHERIT";
+
+            const effective = override === "ALLOW"
+                ? true
+                : override === "DENY"
+                    ? false
+                    : roleGranted;
+
+            const row = document.createElement("tr");
+
+            const permissionCell = document.createElement("td");
+            permissionCell.textContent =
+                `${permission.moduleName} · ${permission.action}`;
+
+            const roleCell = document.createElement("td");
+            roleCell.textContent = roleGranted ? "Granted" : "Not granted";
+
+            const overrideCell = document.createElement("td");
+            const overrideSelect = document.createElement("select");
+
+            overrideSelect.className = "form-select form-select-sm";
+
+            ["INHERIT", "ALLOW", "DENY"].forEach(value => {
+                const option = document.createElement("option");
+                option.value = value;
+                option.textContent = value.charAt(0) + value.slice(1).toLowerCase();
+                option.selected = override === value;
+                overrideSelect.appendChild(option);
+            });
+
+            overrideCell.appendChild(overrideSelect);
+
+            overrideSelect.addEventListener("change", function () {
+
+                const selectedOverride = this.value;
+
+                if (selectedOverride === "INHERIT") {
+                    delete currentUserOverrideEffects[key];
+                } else {
+                    currentUserOverrideEffects[key] = selectedOverride;
+                }
+
+                const updatedEffective = selectedOverride === "ALLOW"
+                    ? true
+                    : selectedOverride === "DENY"
+                        ? false
+                        : roleGranted;
+
+                effectiveCell.textContent = updatedEffective
+                    ? "Allowed"
+                    : "Denied";
+            });
+
+            const effectiveCell = document.createElement("td");
+            effectiveCell.textContent = effective ? "Allowed" : "Denied";
+
+            row.append(
+                permissionCell,
+                roleCell,
+                overrideCell,
+                effectiveCell
+            );
+
+            tbody.appendChild(row);
+        });
+    }
+
+    function resetUserAccessOverrides() {
+
+        currentUserOverrideEffects = {
+            ...originalUserOverrideEffects
+        };
+
+        renderUserPermissionMatrix();
+    }
+
+    document.getElementById("saveUserAccessButton")
+        .addEventListener("click", async function () {
+
+            const userId = selectedUserIdFromServer;
+
+            if (!userId) {
+                alert("Please select a user first.");
+                return;
+            }
+
+            const overrides = {};
+
+            permissionCatalogue.forEach(permission => {
+                overrides[permission.permissionKey] =
+                    currentUserOverrideEffects[permission.permissionKey] || "INHERIT";
+            });
+
+
+            const response = await fetch("/system-settings/user-access", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    userId: userId,
+                    overrides: overrides
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                alert(result.error || "Unable to save user access.");
+                return;
+            }
+
+            alert(result.message);
+        });
+
 
     /* =========================================
        ROLE SELECTION
@@ -1490,7 +1569,9 @@
 
     document.getElementById("roleSelect").addEventListener("change", function () {
 
-        initialiseRolePermissions(this.value);
+        window.location.href =
+            "/system-settings?section=access-control&selectedRole="
+            + encodeURIComponent(this.value);
 
     });
 
@@ -1530,9 +1611,9 @@
     ========================================= */
 
 
-    document.addEventListener("DOMContentLoaded", function () {
+    (function ()
+    {
 
-        // Map sidebar query parameters to page sections
         const sectionMap = {
             "site-settings": "general-section",
             "software-information": "software-section",
@@ -1547,28 +1628,35 @@
         };
 
         const params = new URLSearchParams(window.location.search);
-        const requestedTab = params.get("section") || "site-settings";
+        const requestedSection = params.get("section") || "site-settings";
+        const targetId = sectionMap[requestedSection] || "general-section";
 
-        const selectedSection =
-            sectionMap[requestedTab] || "general-section";
+        document.querySelectorAll(".settings-section").forEach(section => {
+            section.classList.add("d-none");
+        });
 
-        document.querySelectorAll(".settings-section")
-            .forEach(section => section.classList.add("d-none"));
+        document.getElementById(targetId)?.classList.remove("d-none");
 
-        const activeSection = document.getElementById(selectedSection);
-
-        if (activeSection) {
-            activeSection.classList.remove("d-none");
-        }
-
-        // Initialise RBAC permissions
         const roleSelect = document.getElementById("roleSelect");
 
         if (roleSelect) {
             initialiseRolePermissions(roleSelect.value);
         }
 
-    });
+
+
+        if (selectedUserIdFromServer) {
+            showAccessTab(
+                "user-access",
+                document.querySelector(
+                    '#access-section .nav-link[onclick*="user-access"]'
+                )
+            );
+
+            renderUserPermissionMatrix();
+        }
+
+    })();
 
 
 
