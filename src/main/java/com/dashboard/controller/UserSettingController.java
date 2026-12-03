@@ -32,6 +32,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
 import java.util.Map;
 
+import com.dashboard.Project;
+import com.dashboard.repository.ProjectRepository;
+import com.dashboard.rbac.ProjectMembershipRepository;
+
 @Controller
 public class UserSettingController
 {
@@ -39,6 +43,13 @@ public class UserSettingController
     public record UserAccessRequest(
             Integer userId,
             Map<String, String> overrides
+    ) {}
+
+    public record PermissionView(
+            String permissionKey,
+            String moduleName,
+            String action,
+            String description
     ) {}
 
     @Autowired
@@ -49,6 +60,12 @@ public class UserSettingController
 
     @Autowired
     private RolePermissionService rolePermissionService;
+
+    @Autowired
+    private ProjectRepository projectRepository;
+
+    @Autowired
+    private ProjectMembershipRepository projectMembershipRepository;
 
 
     @GetMapping("/profile")
@@ -342,6 +359,7 @@ public class UserSettingController
             @RequestParam(defaultValue = "site-settings") String section,
             @RequestParam(defaultValue = "PROJECT_MANAGER") String selectedRole,
             @RequestParam(required = false) Integer selectedUserId,
+            @RequestParam(required = false) Integer selectedProjectId,
             Model model) {
 
         model.addAttribute("username", authentication.getName());
@@ -368,6 +386,36 @@ public class UserSettingController
 
         model.addAttribute("activeSection", section);
 
+        // Project Access: load database-backed projects
+        if ("access-control".equals(section)) {
+
+            var projects = projectRepository.findAllByOrderByDisplayOrderAsc();
+
+            model.addAttribute("projects", projects);
+
+            Integer activeProjectId = selectedProjectId;
+
+            if (activeProjectId == null && !projects.isEmpty()) {
+                activeProjectId = projects.get(0).getProjectId();
+            }
+
+            model.addAttribute("selectedProjectId", activeProjectId);
+
+            Project selectedProject = null;
+
+            if (activeProjectId != null) {
+                selectedProject = projectRepository.findById(activeProjectId)
+                        .orElse(null);
+            }
+
+            model.addAttribute(
+                    "projectMemberships",
+                    selectedProject != null
+                            ? projectMembershipRepository.findByProject(selectedProject)
+                            : java.util.List.of()
+            );
+        }
+
         // Access Control: load database-backed RBAC information
         if ("access-control".equals(section)) {
 
@@ -393,6 +441,16 @@ public class UserSettingController
             model.addAttribute(
                     "permissionCatalogue",
                     rolePermissionService.getAllPermissions()
+                            .stream()
+                            .map(permission -> Map.of(
+                                    "permissionKey", permission.getPermissionKey(),
+                                    "moduleName", permission.getModuleName(),
+                                    "action", permission.getAction().name(),
+                                    "description", permission.getDescription() == null
+                                            ? ""
+                                            : permission.getDescription()
+                            ))
+                            .toList()
             );
 
             model.addAttribute("selectedRole", selectedRole);
@@ -443,6 +501,7 @@ public class UserSettingController
     public ResponseEntity<Map<String, String>> saveUserAccess(
             Authentication authentication,
             @RequestBody UserAccessRequest request) {
+
 
         if (request == null
                 || request.userId() == null

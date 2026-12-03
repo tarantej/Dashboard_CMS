@@ -734,15 +734,131 @@
 
                                     <!-- PROJECT ACCESS TAB -->
                                     <div id="project-access" class="access-tab d-none">
-                                        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3"><div><label class="form-label fw-semibold mb-1" for="projectSelect">Project (sample)</label><select id="projectSelect" class="form-select"><option>Website Redesign 2026</option><option>Mobile App Launch</option><option>Brand Refresh</option></select></div><button class="btn btn-outline-secondary btn-sm" type="button" disabled><i class="bi bi-person-plus me-1"></i>Add member</button></div>
-                                        <div class="table-responsive border rounded"><table class="table table-hover align-middle mb-0"><thead><tr><th>Member</th><th>Project responsibility</th><th>Project access</th></tr></thead><tbody><tr><td><strong>Arjun Mehta</strong><small class="d-block text-muted">Project Manager</small></td><td><span class="badge text-bg-primary">Project Manager</span></td><td>Manage project, contributors and status</td></tr><tr><td><strong>Priya Sharma</strong><small class="d-block text-muted">Content Editor</small></td><td><span class="badge text-bg-warning">Project Lead</span></td><td>Edit project content and media</td></tr><tr><td><strong>Meera Nair</strong><small class="d-block text-muted">Developer</small></td><td><span class="badge text-bg-light border">Member</span></td><td>View project details and uploads</td></tr></tbody></table></div>
-                                        <p class="small text-muted mt-3 mb-0">Project membership is separate from global role permissions. Assignments shown here are illustrative.</p>
+
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold" for="projectSelect">
+                                                Select Project
+                                            </label>
+
+                                            <select id="projectSelect"
+                                                    class="form-select"
+                                                    onchange="loadProjectAccess(this.value)">
+
+                                                <option th:each="project : ${projects}"
+                                                        th:value="${project.projectId}"
+                                                        th:text="${project.projectTitle}"
+                                                        th:selected="${project.projectId == selectedProjectId}">
+                                                </option>
+
+                                            </select>
+                                        </div>
+
+                                        <div class="table-responsive border rounded">
+                                            <table class="table table-hover align-middle mb-0">
+
+                                                <thead>
+                                                <tr>
+                                                    <th>Member</th>
+                                                    <th>Project Responsibility</th>
+                                                </tr>
+                                                </thead>
+
+                                                <tbody>
+
+                                                <tr th:each="membership : ${projectMemberships}">
+
+                                                    <td>
+                                                        <strong th:text="${membership.user.firstName + ' ' + membership.user.lastName}">
+                                                        </strong>
+                                                    </td>
+
+                                                    <td>
+                    <span class="badge bg-light text-dark border"
+                          th:text="${membership.membershipRole}">
+                    </span>
+                                                    </td>
+
+                                                </tr>
+
+                                                <tr th:if="${#lists.isEmpty(projectMemberships)}">
+                                                    <td colspan="2"
+                                                        class="text-center text-muted py-4">
+                                                        No members assigned to this project yet.
+                                                    </td>
+                                                </tr>
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <p class="small text-muted mt-3 mb-0">
+                                            Project membership is separate from organisational role permissions.
+                                        </p>
+
                                     </div>
 
                                     <!-- PERMISSION CATALOGUE TAB -->
+                                    <!-- PERMISSION CATALOGUE TAB -->
                                     <div id="permission-catalogue" class="access-tab d-none">
-                                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h6 class="fw-bold mb-1">Available permission definitions</h6><p class="text-muted small mb-0">A read-only preview of the actions that future access rules can reference.</p></div><span class="badge text-bg-light border text-dark">17 sample permissions</span></div>
-                                        <div class="table-responsive border rounded"><table class="table table-sm align-middle mb-0"><thead><tr><th>Module</th><th>Action</th><th>Permission key</th><th>Purpose</th></tr></thead><tbody><tr><td>Dashboard</td><td>View</td><td><code>dashboard.view</code></td><td>Open dashboard reports</td></tr><tr><td>User Management</td><td>Manage</td><td><code>users.create / users.edit / users.delete</code></td><td>Maintain user accounts</td></tr><tr><td>Project Gallery</td><td>Manage</td><td><code>projects.view / projects.create / projects.edit / projects.delete</code></td><td>Maintain projects and case studies</td></tr><tr><td>Media Library</td><td>Manage</td><td><code>media.view / media.create / media.edit / media.delete</code></td><td>Maintain media assets</td></tr><tr><td>System Settings</td><td>Edit</td><td><code>settings.view / settings.edit</code></td><td>Configure the CMS</td></tr></tbody></table></div>
+
+                                        <div class="d-flex flex-wrap justify-content-between
+                align-items-center gap-2 mb-3">
+
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Available permission definitions</h6>
+                                                <p class="text-muted small mb-0">
+                                                    Database-backed permission definitions.
+                                                </p>
+                                            </div>
+
+                                            <span class="badge text-bg-light border text-dark"
+                                                  th:text="${#lists.size(permissionCatalogue)} + ' permissions'">
+        </span>
+
+                                        </div>
+
+                                        <div class="table-responsive border rounded">
+
+                                            <table class="table table-sm align-middle mb-0">
+
+                                                <thead>
+                                                <tr>
+                                                    <th>Module</th>
+                                                    <th>Action</th>
+                                                    <th>Permission Key</th>
+                                                    <th>Purpose</th>
+                                                </tr>
+                                                </thead>
+
+                                                <tbody>
+
+                                                <tr th:each="permission : ${permissionCatalogue}">
+
+                                                    <td th:text="${permission.moduleName}"></td>
+
+                                                    <td th:text="${permission.action}"></td>
+
+                                                    <td>
+                                                        <code th:text="${permission.permissionKey}"></code>
+                                                    </td>
+
+                                                    <td th:text="${permission.description}"></td>
+
+                                                </tr>
+
+                                                <tr th:if="${#lists.isEmpty(permissionCatalogue)}">
+                                                    <td colspan="4"
+                                                        class="text-center text-muted py-4">
+                                                        No permission definitions found.
+                                                    </td>
+                                                </tr>
+
+                                                </tbody>
+
+                                            </table>
+
+                                        </div>
+
                                     </div>
 
                                     <div class="alert alert-warning small mt-3 mb-0">
@@ -1423,6 +1539,17 @@
         window.location.href =
             "/system-settings?section=access-control&selectedUserId="
             + encodeURIComponent(userId);
+    }
+
+    function loadProjectAccess(projectId) {
+
+        if (!projectId) {
+            return;
+        }
+
+        window.location.href =
+            "/system-settings?section=access-control&selectedProjectId="
+            + encodeURIComponent(projectId);
     }
 
     function renderUserPermissionMatrix() {

@@ -11,13 +11,19 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
+import com.dashboard.rbac.PermissionEvaluator;
+
 @ControllerAdvice(annotations = Controller.class)
 public class GlobalModelAttributes
 {
     private final UserRepository userRepository;
 
-    public GlobalModelAttributes(UserRepository userRepository) {
+    private final PermissionEvaluator permissionEvaluator;
+
+    public GlobalModelAttributes(UserRepository userRepository,
+                                 PermissionEvaluator permissionEvaluator) {
         this.userRepository = userRepository;
+        this.permissionEvaluator = permissionEvaluator;
     }
 
     @ModelAttribute
@@ -51,6 +57,28 @@ public class GlobalModelAttributes
             model.addAttribute("profile_picture", user.getProfilePicture());
             model.addAttribute("oauth_provider", user.getOauthProvider());
             model.addAttribute("oauth_picture", user.getOauthPicture());
+            model.addAttribute(
+                    "canViewProjects",
+                    permissionEvaluator.hasSystemPermission(
+                            user.getUserId(), "PROJECTS_VIEW")
+            );
+            model.addAttribute(
+                    "canViewContent",
+                    !"EMPLOYEE".equals(user.getUserRole())
+                            && !"INTERN".equals(user.getUserRole())
+            );
+
+            model.addAttribute(
+                    "canManageUsers",
+                    "SUPER_ADMIN".equals(user.getUserRole())
+                            || "ADMINISTRATOR".equals(user.getUserRole())
+            );
+
+            model.addAttribute(
+                    "canViewSystemSettings",
+                    "SUPER_ADMIN".equals(user.getUserRole())
+                            || "ADMINISTRATOR".equals(user.getUserRole())
+            );
         }
     }
 }

@@ -30,6 +30,7 @@ com\dashboard\repository\TechnologyRepo.class
 com\dashboard\repository\UserRoleRepository.class
 com\dashboard\UserRole.class
 com\dashboard\controller\UserSettingController.class
+com\dashboard\controller\UserSettingController$PermissionView.class
 com\dashboard\repository\UserRepository.class
 com\dashboard\Project.class
 com\dashboard\ProjectType.class

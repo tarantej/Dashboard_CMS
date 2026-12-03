@@ -23,11 +23,11 @@
 
 
         <!-- Content -->
-        <div class="sidebar-heading">
+        <div class="sidebar-heading" th:if="${canViewContent}">
             Content
         </div>
 
-        <li class="nav-item">
+        <li class="nav-item" th:if="${canViewContent}">
 
             <a class="nav-link collapsed"
                href="#"
@@ -77,7 +77,7 @@
 
                     <!-- Projects -->
 
-                    <div class="submenu-item">
+                    <div class="submenu-item" th:if="${canViewProjects}">
 
                         <a class="nav-link collapsed"
                            href="#"
@@ -155,7 +155,7 @@
 
                 <!-- Users -->
 
-                    <li class="nav-item">
+                    <li class="nav-item" th:if="${canManageUsers}">
 
                         <div class="sidebar-heading">
                             Users
@@ -300,7 +300,7 @@
                             </div>
 
                             <!-- System Settings -->
-                            <div class="submenu-item">
+                            <div class="submenu-item" th:if="${canViewSystemSettings}">
 
                                 <a class="nav-link collapsed"
                                    href="#"
