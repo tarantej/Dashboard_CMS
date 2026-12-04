@@ -57,16 +57,32 @@ public class GlobalModelAttributes
             model.addAttribute("profile_picture", user.getProfilePicture());
             model.addAttribute("oauth_provider", user.getOauthProvider());
             model.addAttribute("oauth_picture", user.getOauthPicture());
-            model.addAttribute(
-                    "canViewProjects",
-                    permissionEvaluator.hasSystemPermission(
-                            user.getUserId(), "PROJECTS_VIEW")
-            );
+
+
+
+            boolean canViewPages = permissionEvaluator.hasSystemPermission(
+                    user.getUserId(), "PAGES_VIEW");
+
+            boolean canViewProjects = permissionEvaluator.hasSystemPermission(
+                    user.getUserId(), "PROJECTS_VIEW");
+
+            boolean canViewTechnologies = permissionEvaluator.hasSystemPermission(
+                    user.getUserId(), "TECHNOLOGIES_VIEW");
+
+            boolean canViewMedia = permissionEvaluator.hasSystemPermission(
+                    user.getUserId(), "MEDIA_VIEW");
+
+            model.addAttribute("canViewPages", canViewPages);
+            model.addAttribute("canViewProjects", canViewProjects);
+            model.addAttribute("canViewTechnologies", canViewTechnologies);
+            model.addAttribute("canViewMedia", canViewMedia);
+
             model.addAttribute(
                     "canViewContent",
-                    !"EMPLOYEE".equals(user.getUserRole())
-                            && !"INTERN".equals(user.getUserRole())
+                    canViewPages || canViewProjects
+                            || canViewTechnologies || canViewMedia
             );
+
 
             model.addAttribute(
                     "canManageUsers",

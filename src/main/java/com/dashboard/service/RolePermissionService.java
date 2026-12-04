@@ -72,6 +72,38 @@ public class RolePermissionService
                 ));
     }
 
+    @Transactional
+    public void saveRolePermissions(String role, Map<String, Boolean> permissions) {
+
+        if (permissions == null || permissions.isEmpty()) {
+            throw new IllegalArgumentException("No role permissions supplied.");
+        }
+
+        UserRole selectedRole = userRoleRepository.findAllByOrderByIdAsc()
+                .stream()
+                .filter(r -> r.getRole().equals(role))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Role not found: " + role));
+
+        permissions.forEach((permissionKey, granted) -> {
+
+            Permission permission = permissionRepository
+                    .findByPermissionKey(permissionKey)
+                    .orElseThrow(() ->
+                            new IllegalArgumentException("Unknown permission: " + permissionKey));
+
+            RolePermission rolePermission = rolePermissionRepository
+                    .findByRole_RoleAndPermission_PermissionKey(role, permissionKey)
+                    .orElseGet(RolePermission::new);
+
+            rolePermission.setRole(selectedRole);
+            rolePermission.setPermission(permission);
+            rolePermission.setGranted(Boolean.TRUE.equals(granted));
+
+            rolePermissionRepository.save(rolePermission);
+        });
+    }
+
     public List<DashboardUsers> getAllUsers() {
         return userRepository.findAll();
     }

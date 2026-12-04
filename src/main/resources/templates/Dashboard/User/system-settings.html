@@ -1653,6 +1653,48 @@
     document.getElementById("saveUserAccessButton")
         .addEventListener("click", async function () {
 
+            // Save Role Access when the Role Access tab is active
+            if (!document.getElementById("role-access").classList.contains("d-none")) {
+
+                const permissions = {};
+
+                rbacModules.forEach(module => {
+                    rbacActions.forEach(action => {
+                        const permissionKey = module.permissionKeys[action];
+
+                        if (permissionKey) {
+                            permissions[permissionKey] =
+                                rbacCurrentPermissions[module.id][action];
+                        }
+                    });
+                });
+
+                const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+                const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+
+                const response = await fetch("/system-settings/role-access", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        [csrfHeader]: csrfToken
+                    },
+                    body: JSON.stringify({
+                        role: rbacCurrentRole,
+                        permissions: permissions
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    alert(result.error || "Unable to save role permissions.");
+                    return;
+                }
+
+                alert(result.message);
+                return;
+            }
+
             const userId = selectedUserIdFromServer;
 
             if (!userId) {

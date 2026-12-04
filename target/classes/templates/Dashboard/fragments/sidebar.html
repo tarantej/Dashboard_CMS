@@ -48,7 +48,7 @@
 
                     <!-- Pages -->
 
-                    <div class="submenu-item">
+                    <div class="submenu-item" th:if="${canViewPages}">
 
                         <a class="nav-link collapsed"
                            href="#"
@@ -112,7 +112,7 @@
 
                     <!-- Technology -->
 
-                    <div class="submenu-item">
+                    <div class="submenu-item" th:if="${canViewTechnologies}">
 
                         <a class="nav-link collapsed"
                            href="#"
@@ -143,7 +143,7 @@
 
                     <!-- Media Library -->
 
-                    <a class="collapse-item" href="#">
+                    <a class="collapse-item" href="#" th:if="${canViewMedia}">
                         Media Library
                     </a>
 

@@ -45,6 +45,11 @@ public class UserSettingController
             Map<String, String> overrides
     ) {}
 
+    public record RoleAccessRequest(
+            String role,
+            Map<String, Boolean> permissions
+    ) {}
+
     public record PermissionView(
             String permissionKey,
             String moduleName,
@@ -494,6 +499,54 @@ public class UserSettingController
         );
 
         return "Dashboard/User/system-settings";
+    }
+
+    @PostMapping("/system-settings/role-access")
+    @ResponseBody
+    public ResponseEntity<Map<String, String>> saveRoleAccess(
+            Authentication authentication,
+            @RequestBody RoleAccessRequest request) {
+
+        if (request == null
+                || request.role() == null
+                || request.permissions() == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "Invalid role access request."));
+        }
+
+        DashboardUsers actor = userRepository
+                .findByUsername(authentication.getName())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        String actorRole = actor.getUserRole();
+        String targetRole = request.role();
+
+        boolean isSuperAdmin = "SUPER_ADMIN".equals(actorRole);
+        boolean isAdministrator = "ADMINISTRATOR".equals(actorRole);
+
+        if (!isSuperAdmin && !isAdministrator) {
+            return ResponseEntity.status(403)
+                    .body(Map.of("error", "Access denied."));
+        }
+
+        if ("SUPER_ADMIN".equals(targetRole)) {
+            return ResponseEntity.status(403)
+                    .body(Map.of("error", "Super Admin permissions cannot be modified."));
+        }
+
+        if ("ADMINISTRATOR".equals(targetRole) && !isSuperAdmin) {
+            return ResponseEntity.status(403)
+                    .body(Map.of("error", "Only Super Admin can modify Administrator permissions."));
+        }
+
+        rolePermissionService.saveRolePermissions(
+                targetRole,
+                request.permissions()
+        );
+
+        return ResponseEntity.ok(
+                Map.of("message", "Role permissions saved successfully.")
+        );
     }
 
     @PostMapping("/system-settings/user-access")

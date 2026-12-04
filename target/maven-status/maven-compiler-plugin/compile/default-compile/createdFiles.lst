@@ -23,6 +23,7 @@ com\dashboard\controller\UserAdminController.class
 com\dashboard\controller\LoginController.class
 com\dashboard\service\TechnologyService.class
 com\dashboard\DashboardUsers.class
+com\dashboard\controller\UserSettingController$RoleAccessRequest.class
 com\dashboard\config\OAuth2LoginSuccessHandler.class
 com\dashboard\service\MailService.class
 com\dashboard\controller\UserSettingController$UserAccessRequest.class

@@ -27,17 +27,16 @@ public class SecurityConfig
             throws Exception {
 
         http
-                .csrf(csrf -> csrf.disable())
+//                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         // User administration
                         .requestMatchers(
                                 "/admin/users/**"
                         ).hasAnyRole("SUPER_ADMIN", "ADMINISTRATOR")
 
-                        // Dashboard Pages: administrative access
-                        .requestMatchers(
-                                "/dashboard/pages/**"
-                        ).hasAnyRole("SUPER_ADMIN", "ADMINISTRATOR")
+                        // Dashboard Pages: authenticated users.
+                        // Permission enforcement is handled by PageController.
+                        .requestMatchers("/dashboard/pages/**").authenticated()
 
                         // System Settings: Super Admin and Administrator only
                         .requestMatchers(

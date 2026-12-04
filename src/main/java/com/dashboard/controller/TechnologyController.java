@@ -7,21 +7,33 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import com.dashboard.DashboardUsers;
+import com.dashboard.rbac.PermissionEvaluator;
+import com.dashboard.repository.UserRepository;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.access.AccessDeniedException;
+
 import java.util.Optional;
 
 @Controller
 public class TechnologyController
 {
     private final TechnologyService technologyService;
+    private final PermissionEvaluator permissionEvaluator;
+    private final UserRepository userRepository;
 
-    public TechnologyController(TechnologyService technologyService) {
+    public TechnologyController(TechnologyService technologyService, PermissionEvaluator permissionEvaluator, UserRepository userRepository) {
         this.technologyService = technologyService;
+        this.permissionEvaluator = permissionEvaluator;
+        this.userRepository = userRepository;
     }
 
     // List and search technologies
     @GetMapping("/dashboard/technologies")
-    public String listTechnologies(Model model) {
-
+    public String listTechnologies(Model model,
+                                   Authentication authentication) {
+        
+        requirePermission(authentication, "TECHNOLOGIES_VIEW");
 
         model.addAttribute("technologies", technologyService.findAllTechnologies());
         model.addAttribute("pageTitle", "Technology");
@@ -97,6 +109,25 @@ public class TechnologyController
             model.addAttribute("errorMessage", e.getMessage());
 
             return "Dashboard/Technology/edit-technology";
+        }
+    }
+
+    private void requirePermission(
+            Authentication authentication,
+            String permissionKey) {
+
+        DashboardUsers user = userRepository
+                .findByUsername(authentication.getName())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if ("SUPER_ADMIN".equals(user.getUserRole())) {
+            return;
+        }
+
+        if (!permissionEvaluator.hasSystemPermission(
+                user.getUserId(), permissionKey)) {
+
+            throw new AccessDeniedException("You do not have permission to perform this action.");
         }
     }
 }
